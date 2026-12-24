@@ -181,6 +181,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <details class="nt"><summary>Как продолжить на другом устройстве?</summary><div><p>Открой «Рейтинг», нажми «Участвовать», затем «Скопировать код переноса». На другом устройстве вставь этот код в том же окне.</p></div></details>
     <details><summary>Что будет, если ошибиться?</summary><div><p>Игра объяснит разницу между терминами и ещё раз спросит через пару карточек. Ошибка попадёт в раздел «Мои ошибки».</p></div></details>
     <details><summary>Можно вернуться к прошлой карточке?</summary><div><p>Да, кнопкой «Назад» вверху. На баллы это не влияет.</p></div></details>
+    <details class="nt"><summary>Собирает ли сайт данные?</summary><div><p>Только анонимный счётчик: случайный номер браузера, время захода и сколько уровней пройдено. Имени, почты и других личных данных нет. Ник виден в рейтинге, только если нажать «Участвовать».</p></div></details>
     <details><summary>Хватит ли этого для экзамена?</summary><div><p>Игра помогает запомнить термины. После модуля стоит решить вопросы практики, ссылка есть на странице каждого модуля.</p></div></details>
   </div></section>
 </main>
@@ -3027,6 +3028,10 @@ let first=0;try{first=+localStorage.getItem('enotM')||0}catch(e){}
 const boot=d=>{load(d&&d.cur!=null?d.cur:first);{const [v,m]=urlv();try{history.replaceState({v,m},'')}catch(e){}draw(v,m)}if(d&&d.st&&d.st.q){st=d.st;if(st.q[st.p])delete st.q[st.p].a;show()}};
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 if(NET)sync();
+/* анонимный счётчик: случайный номер браузера и число пройденных уровней */
+if(NET){let vid=got('enotV',null);if(!vid){vid=uid();put('enotV',vid)}let bad=0;
+ const ping=()=>{if(document.hidden||bad>2)return;const o={};M.forEach((_,m)=>{const n=Object.keys(dn(m)).length;if(n)o[m+1]=n});rpc('enot_ping',{p_id:vid,p_mods:o}).then(()=>bad=0,()=>bad++)};
+ ping();setInterval(ping,60000);document.addEventListener('visibilitychange',ping)}
 window.__L=L27;window.__w=wrap;window.__M=[...MEM,...GEN];
 }
 </script>
