@@ -59,7 +59,7 @@ svg .ms{animation:ms .35s cubic-bezier(.2,1.4,.5,1) both}
 #dg{border:4px solid var(--ink);border-radius:20px;color:var(--ink);background:#fff;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto}
 #dg::backdrop{background:#231942aa}
 #dg h2{margin:0;font-weight:900;font-size:26px;line-height:1.1}#dg p{margin:8px 0}
-#dg .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#dg .hd button{flex:none}#dg .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 #dg input{font:inherit;color:inherit;width:100%;min-height:48px;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;background:#fff}
 #dg input:focus-visible{outline:4px solid #FFC93C}
 #dg label{font-weight:700;display:block;margin:10px 0 4px}
@@ -174,7 +174,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <div class="tr"><div><h3>Мои ошибки</h3><p>Повтор только тех терминов, где был неверный ответ.</p></div><button id="tr">Ошибок пока нет</button></div>
     <div class="tr"><div><h3>Пробный экзамен</h3><p>40 вопросов по всем модулям, 40 минут. В конце видно слабые места.</p></div><button id="tx">Начать экзамен</button></div>
     <div class="tr"><div><h3>Найти термин</h3><p>Поиск по всем карточкам, на русском и английском.</p></div><button id="tf">Открыть поиск</button></div>
-    <div class="tr"><div><h3>Голос и звуки</h3><p>Енот может читать карточки вслух. Звуки кнопок и ответов настраиваются отдельно.</p></div><button id="ts">Настроить</button></div>
+    <div class="tr"><div><h3>Звук, музыка и таймер</h3><p>Голос енота, музыка на вопросах, звуки ответов и время на вопрос.</p></div><button id="ts">Настроить</button></div>
     <div class="tr"><div><h3>Мемы между карточками</h3><p>Короткие перерывы по теме модуля. Если отвлекают, их можно убрать.</p></div><button id="mm" aria-pressed="true">Мемы: вкл</button></div>
   </div></div></section>
   <section id="rate" class="sec"><div class="w"><h2>Рейтинг</h2><p class="sub">Уровень на 100% даёт 100 баллов. Считается лучший результат.</p><div class="bx" id="t5"><p>Загружаю...</p></div><button id="tb" class="btn pri">Участвовать</button></div></section>
@@ -182,7 +182,8 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <details><summary>Где хранится мой прогресс?</summary><div><p>В браузере на этом устройстве. Если очистить данные сайта или открыть его в режиме инкогнито, прогресса там не будет.</p></div></details>
     <details class="nt"><summary>Как продолжить на другом устройстве?</summary><div><p>Открой «Рейтинг», нажми «Участвовать», затем «Скопировать код переноса». На другом устройстве вставь этот код в том же окне.</p></div></details>
     <details><summary>Что будет, если ошибиться?</summary><div><p>Игра объяснит разницу между терминами и ещё раз спросит через пару карточек. Ошибка попадёт в раздел «Мои ошибки».</p></div></details>
-    <details><summary>Как включить озвучку?</summary><div><p>Во время игры нажми значок динамика вверху. Голос, скорость и звуки меняются в разделе «Тренировка», карточка «Голос и звуки». Если динамика нет, сайт открыт внутри другого приложения: открой его в Chrome или Safari.</p></div></details>
+    <details><summary>Можно убрать таймер или музыку?</summary><div><p>Да. Нажми значок динамика вверху во время игры: там выключается музыка, а время на вопрос можно увеличить до 20 секунд или убрать совсем.</p></div></details>
+    <details><summary>Как включить озвучку?</summary><div><p>Во время игры нажми значок динамика вверху и включи «Читать карточки вслух». Одну карточку можно послушать кнопкой «Прочитать». Если такой кнопки нет, сайт открыт внутри другого приложения: открой его в Chrome или Safari.</p></div></details>
     <details><summary>Можно вернуться к прошлой карточке?</summary><div><p>Да, кнопкой «Назад» вверху. На баллы это не влияет.</p></div></details>
     <details class="nt"><summary>Собирает ли сайт данные?</summary><div><p>Только анонимный счётчик: случайный номер браузера, время захода и сколько уровней пройдено. Имени, почты и других личных данных нет. Ник виден в рейтинге, только если нажать «Участвовать».</p></div></details>
     <details><summary>Хватит ли этого для экзамена?</summary><div><p>Игра помогает запомнить термины. После модуля стоит решить вопросы практики, ссылка есть на странице каждого модуля.</p></div></details>
@@ -198,6 +199,11 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
 #play{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:12px;padding:10px 16px}
 #top button{min-height:44px;padding:4px 14px;font-weight:700}
+#qt{position:relative;height:0;z-index:1}#qt>*{position:absolute;bottom:12px;left:max(12px,calc(50vw - 380px));width:76px;height:76px}
+#qt b{display:grid;place-items:center;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+#qr{transition:stroke-dashoffset .12s linear}#qt.hot{animation:pulse .5s ease-in-out infinite}#qt.hot #qr{stroke:#d93a3a}#qt.mid #qr{stroke:#f2a900}
+#pan .nr{display:flex;gap:10px;margin-top:auto}#pan .nr #nx{flex:1;margin:0}#ag{font-weight:900;font-size:17px;min-height:54px;padding:8px 16px;display:flex;align-items:center;gap:8px}#ag svg{width:24px;height:22px}
+#pan .late{color:#b3202c;font-weight:900;font-size:20px}
 #top #vo{padding:0;width:48px;flex:none;display:grid;place-items:center;color:var(--ink)}#top #vo[hidden]{display:none}#vo svg{width:28px;height:24px}#vo .mt{display:none}#vo[aria-pressed=false] .wv{display:none}#vo[aria-pressed=false] .mt{display:block}#vo[aria-pressed=true]{background:#FFC93C}
 #vo.on .wv path{animation:blink2 .5s linear infinite}#vo.on .wv path+path{animation-delay:.25s}#vo.new{animation:pulse 1s ease-in-out 6}
 @media (max-width:480px){#top{gap:8px;padding:10px 12px}#top button{padding:4px 10px}#cnt{font-size:15px}}
@@ -231,9 +237,10 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
 #op .ok{background:#2f9e5b;color:#fff}#op .no{background:#d93a3a;color:#fff}#op .dim{opacity:.4}
 </style>
 <main id="play" hidden>
-  <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><button id="vo" aria-pressed="false" aria-label="Озвучка"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 8.5H8L14 3.5V20.5L8 15.5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="wv" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 8.5Q20.4 12 18 15.5"/><path d="M21.6 5.5Q26 12 21.6 18.5"/></g><path class="mt" d="M18.5 8.5L25 15.5M25 8.5L18.5 15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span id="cb" hidden></span><span id="cnt"></span></div>
+  <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><button id="vo" aria-pressed="false" aria-label="Звук, музыка и таймер"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 8.5H8L14 3.5V20.5L8 15.5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="wv" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 8.5Q20.4 12 18 15.5"/><path d="M21.6 5.5Q26 12 21.6 18.5"/></g><path class="mt" d="M18.5 8.5L25 15.5M25 8.5L18.5 15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span id="cb" hidden></span><span id="cnt"></span></div>
   <div id="sc"></div>
   <div id="rx" aria-hidden="true"></div>
+  <div id="qt" hidden><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="31" fill="#fff" stroke="#231942" stroke-width="4"/><circle id="qr" cx="36" cy="36" r="25" fill="none" stroke="#2f9e5b" stroke-width="8" stroke-dasharray="157" transform="rotate(-90 36 36)"/></svg><b id="qn" role="timer"></b></div>
   <div id="pan" aria-live="polite"></div>
 </main>
 <div id="fx" aria-hidden="true"></div>
@@ -2984,7 +2991,7 @@ function drawMod(){const m=M[cur],[a,b]=mpc(cur),l0=m.L[(COV[cur]||[1])[0]],p=pl
  $('lv').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};$('go2').onclick=()=>open1(+$('go2').dataset.i)}
 let view='home';
 const redraw=()=>view=='mod'?drawMod():drawHome();
-function draw(v,m){st=null;hush();calm();view=v;if(v=='mod'&&m!=cur){load(m);bag=[]}paint({b:'#FFF3D1',f:'#F2A900'});$('play').hidden=true;$('site').hidden=false;$('home').hidden=v!='home';$('modp').hidden=v!='mod';redraw();document.title=(v=='mod'?`Module ${cur+1}: ${M[cur].s} | `:'')+'Енот взламывает офис'}
+function draw(v,m){st=null;hush();qstop();music(0);calm();view=v;if(v=='mod'&&m!=cur){load(m);bag=[]}paint({b:'#FFF3D1',f:'#F2A900'});$('play').hidden=true;$('site').hidden=false;$('home').hidden=v!='home';$('modp').hidden=v!='mod';redraw();document.title=(v=='mod'?`Module ${cur+1}: ${M[cur].s} | `:'')+'Енот взламывает офис'}
 const urlv=()=>{const h=/^#\/module\/(\d+)/.exec(location.hash);return h&&M[h[1]-1]?['mod',h[1]-1]:['home',0]};
 const visit=(v,m,rep)=>{if(view=='home'&&!$('site').hidden)hy=scrollY;try{history[rep?'replaceState':'pushState']({v,m},'',v=='mod'?'#/module/'+(m+1):'#/')}catch(e){}draw(v,m);scrollTo(0,0)};
 const sect=id=>{if(view!='home'||$('site').hidden)visit('home',0);if(id=='top')scrollTo({top:0,behavior:'smooth'});else{const e=$(id);scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>760?66:0),behavior:'smooth'})}};
@@ -2997,33 +3004,73 @@ function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
  st={i,q,p:0,ok:0,all:0};show()}
 const open1=i=>held(i)?resume(held(i)):begin(i);
 /* ---------- голос и звуки ---------- */
-const AU={s:1,v:0,p:'r',r:1,n:'',...got('enotA',{})},SS=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
+const AU={s:1,v:0,m:1,t:10,p:'r',r:1,n:'',...got('enotA',{})},SS=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
 let ax=null,said=0;
 const saveA=()=>put('enotA',AU);
 const tone=(f,t=0,d=.12,ty='triangle',v=.16,f2)=>{const o=ax.createOscillator(),g=ax.createGain(),a=ax.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,a);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g).connect(ax.destination);o.start(a);o.stop(a+d+.03)};
-const SF={tap:()=>tone(520,0,.05,'sine',.1,700),ok:n=>{const k=Math.pow(2,Math.min(n,12)/12);tone(523*k,0,.12);tone(784*k,.09,.2)},no:()=>{tone(230,0,.16,'triangle',.2,170);tone(165,.13,.24,'triangle',.18,120)},combo:()=>[659,784,988,1319].forEach((f,i)=>tone(f,i*.07,.16)),win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.24));tone(1319,.46,.5,'triangle',.14)},meme:()=>{tone(392,0,.09,'square',.05);tone(587,.1,.09,'square',.05);tone(494,.2,.16,'square',.05)}};
+const SF={tap:()=>tone(520,0,.05,'sine',.1,700),ok:n=>{const k=Math.pow(2,Math.min(n,12)/12);tone(523*k,0,.12);tone(784*k,.09,.2)},no:()=>{tone(230,0,.16,'triangle',.2,170);tone(165,.13,.24,'triangle',.18,120)},combo:()=>[659,784,988,1319].forEach((f,i)=>tone(f,i*.07,.16)),win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.24));tone(1319,.46,.5,'triangle',.14)},tick:()=>tone(880,0,.06,'square',.06),meme:()=>{tone(392,0,.09,'square',.05);tone(587,.1,.09,'square',.05);tone(494,.2,.16,'square',.05)}};
 const sfx=(n,a)=>{if(!AU.s)return;try{ax=ax||new (window.AudioContext||window.webkitAudioContext)();if(ax.state=='suspended')ax.resume();SF[n](a)}catch(e){}};
+/* своя музыка для вопросов: три коротких петли, играются синтезатором браузера */
+const TUNE=[
+ {b:122,bass:[38,34,41,36],ch:[[62,65,69,74],[58,62,65,70],[60,65,69,72],[60,64,67,72]],a:[0,9,1,9,2,9,1,3,9,2,9,1,0,9,2,9],l:[3,9,9,2,9,9,3,9,9,1,9,9,2,9,9,9]},
+ {b:128,bass:[45,41,43,40],ch:[[64,69,72,76],[60,65,69,72],[62,67,71,74],[59,64,67,71]],a:[0,1,9,2,9,1,0,9,3,9,2,9,1,9,2,9],l:[9,9,3,9,3,9,9,2,9,9,1,9,9,2,9,9]},
+ {b:118,bass:[40,45,40,38],ch:[[59,64,67,71],[61,64,69,73],[59,64,67,71],[57,62,66,69]],a:[0,9,2,9,1,9,3,9,0,2,9,1,9,3,9,2],l:[2,9,9,9,3,9,2,9,9,9,1,9,2,9,9,9]}];
+const MU={g:null,n:null,id:0,s:0,t:0,k:0,fast:0};
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const note=(m,t,d,ty,v)=>{const o=ax.createOscillator(),g=ax.createGain();o.type=ty;o.frequency.value=hz(m);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(MU.g);o.start(t);o.stop(t+d+.02)};
+const hit=(t,d,v,f)=>{const b=ax.createBufferSource(),h=ax.createBiquadFilter(),g=ax.createGain();b.buffer=MU.n;h.type='highpass';h.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);b.connect(h).connect(g).connect(MU.g);b.start(t,Math.random()*.5,d+.02)};
+const kick=t=>{const o=ax.createOscillator(),g=ax.createGain();o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(45,t+.11);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.0001,t+.16);o.connect(g).connect(MU.g);o.start(t);o.stop(t+.18)};
+const beat=()=>{if(document.hidden||ax.state!='running'){MU.t=ax.currentTime+.05;return}const T0=TUNE[MU.k];while(MU.t<ax.currentTime+.2){const t=Math.max(MU.t,ax.currentTime+.005),i=MU.s%16,bar=(MU.s/16|0)%4,c=T0.ch[bar],r0=T0.bass[bar],late=(MU.s/64|0)%2;
+  if([0,3,6,8,11,14].includes(i))note(r0+(i==6||i==14?12:0),t,.2,'triangle',.34);
+  if(T0.a[i]<9)note(c[T0.a[i]]+12,t,.14,'triangle',.13);
+  if(late&&T0.l[i]<9)note(c[T0.l[i]]+24,t,.22,'sine',.09);
+  if(i%4==0)kick(t);if(i%4==2)hit(t,.04,.09,7000);if(i==4||i==12)hit(t,.12,.16,1800);if(MU.fast&&i%2)hit(t,.03,.06,8000);
+  MU.s++;MU.t+=60/(T0.b*(MU.fast?1.18:1))/4}};
+const music=(v)=>{try{if(!AU.m)v=0;if(!v&&!MU.id)return;ax=ax||new (window.AudioContext||window.webkitAudioContext)();if(ax.state=='suspended')ax.resume();
+ if(!MU.g){MU.g=ax.createGain();MU.g.gain.value=0;MU.g.connect(ax.destination);MU.n=ax.createBuffer(1,ax.sampleRate,ax.sampleRate);const d=MU.n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const now=ax.currentTime;MU.g.gain.cancelScheduledValues(now);MU.g.gain.setTargetAtTime(v,now,v?.08:.12);
+ if(v&&!MU.id){MU.k=Math.random()*3|0;MU.s=0;MU.t=now+.05;MU.id=setInterval(beat,60);beat()}
+ if(!v&&MU.id){clearInterval(MU.id);MU.id=0;MU.fast=0}}catch(e){}};
+/* таймер вопроса */
+const Q={id:0,left:0,all:0,go:0,sec:0};
+const qstop=()=>{clearInterval(Q.id);Q.id=0;MU.fast=0;$('qt').hidden=true;$('qt').className=''};
+const qdraw=()=>{const n=Math.ceil(Q.left-1e-6);$('qn').textContent=n;$('qr').style.strokeDashoffset=157*(1-Q.left/Q.all);$('qt').className=n<=3?'hot':n<=6?'mid':''};
+const qlen=t=>AU.t+Math.min(6,Math.max(0,Math.round((t.length-90)/18)));
+function qstart(){qstop();const it=st.q[st.p];if(!AU.t||st.mode=='x')return;const c=lev(it).c[it.k];Q.all=Q.left=qlen(it.t=='p'?c[1]:c[2]);Q.go=!(AU.v&&SS);Q.sec=99;Q.t0=0;$('qt').hidden=false;qdraw();const me=st,p=st.p;let w=0,last=Date.now();
+ Q.id=setInterval(()=>{const now=Date.now(),dt=Math.min(.5,(now-last)/1e3);last=now;if(st!=me||st.p!=p)return qstop();if(document.hidden||$('dg').open)return;
+  if(!Q.go){w+=dt;if(w>14||(w>.8&&SS&&!SS.speaking))Q.go=1;else return}
+  Q.left=Math.max(0,Q.left-dt);qdraw();const n=Math.ceil(Q.left);if(n<=3){MU.fast=1;if(n!=Q.sec&&n>0)sfx('tick')}Q.sec=n;if(!Q.left)late()},100)}
+function late(){qstop();const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return;it.a=1;st.all++;err[ekey(it)]=1;put('enotE',err);combo=0;$('cb').hidden=true;hush();
+ for(const b of $('op').children)b.className=+b.dataset.j==it.k?'ok':'dim';
+ $('sc').innerHTML=wrap(c[3]());st.q.splice(Math.min(st.p+4,st.q.length),0,{...it,a:0,o:0,t:'e'});keep();face('Время вышло, показываю','up',0,1);sfx('no');music(.16);
+ $('op').insertAdjacentHTML('beforebegin',it.t=='p'?`<p class="late">Ответ: ${c[0]}</p>`:`<p><b>${c[0]}:</b> ${c[1]}</p>`);
+ $('op').insertAdjacentHTML('afterend','<button id="nx">Понятно, дальше</button>');$('nx').onclick=next;$('nx').focus({preventScroll:true});
+ if(AU.v)setTimeout(()=>{if(st&&st.q[st.p]==it)speak([['ru','Правильный ответ'],nm(c[0]),...(it.t=='p'?[]:[['ru',c[1]]])])},420)}
 const vlist=l=>SS?SS.getVoices().filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l)):[];
 const vscore=v=>(/premium|enhanced|natural|neural|улучш|премиум/i.test(v.name)?8:0)+(/google|siri/i.test(v.name)?4:0)+(/milena|yuri|katya|samantha|daniel|dmitry|svetlana/i.test(v.name)?2:0)+(/compact|espeak/i.test(v.name+v.voiceURI)?-4:0);
 const vbest=l=>(l=='ru'&&vlist('ru').find(v=>v.name==AU.n))||vlist(l).sort((a,b)=>vscore(b)-vscore(a))[0];
 const plain=t=>{const d=document.createElement('textarea');d.innerHTML=String(t).replace(/<[^>]*>/g,' ');return d.value.replace(/→/g,', ').replace(/[«»"●]/g,'').replace(/\s*×\s*/g,' умножить на ').replace(/\s*≠\s*/g,' не равно ').replace(/\s+/g,' ').trim()};
 const hush=()=>{said++;if(SS)SS.cancel();$('vo').classList.remove('on')};
-const speak=a=>{if(!SS)return;hush();const me=said;setTimeout(()=>{if(me!=said)return;a.filter(x=>x[1]).forEach(([l,t],i,q)=>{const u=new SpeechSynthesisUtterance(plain(t)),v=vbest(l);u.lang=v?v.lang:l=='ru'?'ru-RU':'en-US';if(v)u.voice=v;u.pitch=AU.p=='r'?1.22:1;u.rate=(l=='en'?.92:1)*AU.r;u.onstart=()=>{if(me==said)$('vo').classList.add('on')};if(i==q.length-1)u.onend=u.onerror=()=>{if(me==said)$('vo').classList.remove('on')};SS.speak(u)})},70)};
+const phr=(l,t)=>{if(l=='en')return [[l,t,.08,1]];const q=t.split(/(?<=[.!?:;])\s+/).filter(Boolean),o=[];for(const x of q)if(o.length&&o[o.length-1].length+x.length<26)o[o.length-1]+=' '+x;else o.push(x);return o.map((x,i)=>[l,x,/[:?]$/.test(x)?.14:i==o.length-1&&i?-.08:i%2?.05:0,x.length<28?.94:1])};
+const speak=a=>{if(!SS)return;hush();const me=said;setTimeout(()=>{if(me!=said)return;a.filter(x=>x[1]).flatMap(([l,t])=>phr(l,plain(t))).forEach(([l,t,dp,dr],i,q)=>{const u=new SpeechSynthesisUtterance(t),v=vbest(l);u.lang=v?v.lang:l=='ru'?'ru-RU':'en-US';if(v)u.voice=v;u.pitch=(AU.p=='r'?1.2:1)+dp*(AU.p=='r'?1:.5);u.rate=(l=='en'?.92:AU.p=='r'?1.06:1)*AU.r*dr;u.onstart=()=>{if(me==said)$('vo').classList.add('on')};if(i==q.length-1)u.onend=u.onerror=()=>{if(me==said)$('vo').classList.remove('on')};SS.speak(u)})},70)};
 const lang=t=>/[а-яё]/i.test(t)?'ru':'en';
 const nm=t=>[lang(t),t.replace(/\s*\((definition|strategy|rating|event|scan|automation|tool|role|meta|IR|DR|data type|CVSS|SIEM|GUI|natural|disaster|goal|community|as analyzer|Diamond)\)/,'')];
-function narr(){if(!AU.v||!st||st.mode=='x')return;const it=st.q[st.p];if(!it)return;if(it.t=='m'){const x=it.m>99?GEN[it.m-100]:MEM[it.m];return speak([['ru',x[0]+'. '+x[1]]])}
+function narr(f){if(!(AU.v||f)||!st||st.mode=='x')return;const it=st.q[st.p];if(!it)return;if(it.t=='m'){const x=it.m>99?GEN[it.m-100]:MEM[it.m];return speak([['ru',x[0]+'. '+x[1]]])}
  const c=lev(it).c[it.k];if(it.t=='c'||it.a)speak([nm(c[0]),['ru',c[1]]]);else speak(it.t=='p'?[['ru',c[1].split('(ещё')[0]]]:[['en',c[2]]])}
-const vbtn=()=>{const b=$('vo');b.hidden=!SS||(st&&st.mode=='x');b.setAttribute('aria-pressed',!!AU.v);b.title=AU.v?'Озвучка включена':'Озвучка выключена';b.classList.toggle('new',!AU.v&&!AU.k)};
+const vbtn=()=>{const b=$('vo');b.setAttribute('aria-pressed',!!(AU.v||AU.m||AU.s));b.title='Звук, музыка и таймер';b.classList.toggle('new',!AU.k)};
 function audio(){const vs=vlist('ru').sort((a,b)=>vscore(b)-vscore(a)),ch=(k,v,t)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${AU[k]==v}">${t}</button>`;
- dlg('Голос и звуки',`<label>Звуки кнопок и ответов</label><div class="row">${ch('s',1,'Включены')}${ch('s',0,'Выключены')}</div>`+(SS?`<label>Читать карточки вслух</label><div class="row">${ch('v',1,'Да')}${ch('v',0,'Нет')}</div><label>Манера</label><div class="row">${ch('p','r','Енот')}${ch('p','n','Обычный голос')}</div><label>Скорость</label><div class="row">${ch('r',.85,'Медленно')}${ch('r',1,'Обычно')}${ch('r',1.25,'Быстро')}</div>${vs.length>1?`<label for="vs">Русский голос</label><select id="vs">${vs.map(v=>`<option${v==vbest('ru')?' selected':''}>${esc(v.name)}</option>`).join('')}</select>`:''}<div class="row"><button class="pri" id="vt">Послушать</button></div><p>Голос берётся с твоего устройства, поэтому на разных телефонах он звучит по-разному.${vs.length?'':' Русского голоса здесь не нашлось, его можно добавить в настройках устройства.'}</p>`:'<p>Этот браузер не умеет читать вслух. Если сайт открыт внутри Telegram или Instagram, открой его в Chrome или Safari.</p>'));
- $('dgb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;AU[k]=k=='p'?v:+v;if(k=='v')AU.k=1;saveA();vbtn();if(k=='v'&&!AU.v)hush();for(const x of $('dgb').querySelectorAll(`[data-k="${k}"]`))x.setAttribute('aria-pressed',x==b);if(k=='p'||k=='r')$('vt').click()};
+ dlg('Звук, музыка и таймер',`<label>Музыка на вопросах</label><div class="row">${ch('m',1,'Включена')}${ch('m',0,'Выключена')}</div><label>Время на вопрос</label><div class="row">${ch('t',10,'10 сек')}${ch('t',20,'20 сек')}${ch('t',0,'Без таймера')}</div><label>Звуки кнопок и ответов</label><div class="row">${ch('s',1,'Включены')}${ch('s',0,'Выключены')}</div>`+(SS?`<label>Читать карточки вслух</label><div class="row">${ch('v',1,'Да')}${ch('v',0,'Нет')}</div><label>Манера</label><div class="row">${ch('p','r','Енот')}${ch('p','n','Обычный голос')}</div><label>Скорость</label><div class="row">${ch('r',.85,'Медленно')}${ch('r',1,'Обычно')}${ch('r',1.25,'Быстро')}</div>${vs.length>1?`<label for="vs">Русский голос</label><select id="vs">${vs.map(v=>`<option${v==vbest('ru')?' selected':''}>${esc(v.name)}</option>`).join('')}</select>`:''}<div class="row"><button class="pri" id="vt">Послушать</button></div><p>Голос берётся с твоего устройства, поэтому на разных телефонах он звучит по-разному.${vs.length?'':' Русского голоса здесь не нашлось, его можно добавить в настройках устройства.'}</p>`:'<p>Этот браузер не умеет читать вслух. Если сайт открыт внутри Telegram или Instagram, открой его в Chrome или Safari.</p>'));
+ $('dgb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;AU[k]=k=='p'?v:+v;if(k=='v')AU.k=1;saveA();vbtn();if(k=='v'&&!AU.v)hush();if(k=='m')music(AU.m&&asking()?.55:0);if(k=='t'){if(asking())qstart()}for(const x of $('dgb').querySelectorAll(`[data-k="${k}"]`))x.setAttribute('aria-pressed',x==b);if(k=='p'||k=='r')$('vt').click()};
  if($('vs'))$('vs').onchange=()=>{AU.n=$('vs').value;saveA();$('vt').click()};
  if($('vt'))$('vt').onclick=()=>speak([['en','Honeypot'],['ru','Сервер-приманка. Выглядит настоящим, а внутри енота уже ждут.']])}
 if(SS)try{SS.getVoices();SS.addEventListener('voiceschanged',()=>{})}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,summary');if(b&&!(b.parentElement&&b.parentElement.id=='op'&&st&&st.mode!='x'))sfx('tap')},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
-function show(){hush();vbtn();showX();if(!st)return;const it=st.q[st.p];if(!it)sfx('win');else if(it.t=='m')sfx('meme');narr()}
-function answer(j){const it=st.q[st.p];if(!it||it.a)return;if(st.mode=='x')return answerX(j);const c=lev(it).c[it.k],good=j==it.k;hush();answerX(j);if(good)sfx(CMB[combo]?'combo':'ok',combo);else{sfx('no');if(AU.v)setTimeout(()=>{if(st&&st.q[st.p]==it)speak([['ru','Правильный ответ'],nm(c[0]),['ru',c[1]]])},420)}}
+const asking=()=>{const it=st&&st.q[st.p];return !!(it&&(it.t=='p'||it.t=='e')&&!it.a)};
+const SPK='<svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 8.5H8L14 3.5V20.5L8 15.5H3Z" fill="currentColor"/><path d="M18 8.5Q20.4 12 18 15.5M21.6 5.5Q26 12 21.6 18.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+function show(){hush();qstop();vbtn();showX();if(!st)return;const it=st.q[st.p];if(!it)sfx('win');else if(it.t=='m')sfx('meme');narr();
+ if(asking()){music(AU.v?.28:.55);qstart()}else{music(0);if(SS&&it&&it.t!='m'&&$('nx')){const n=$('nx'),d=document.createElement('div');d.className='nr';n.replaceWith(d);d.innerHTML=`<button id="ag">${SPK}${AU.v?'Ещё раз':'Прочитать'}</button>`;d.append(n);$('ag').onclick=()=>{narr(1);$('ag').lastChild.textContent='Ещё раз'};n.focus({preventScroll:true})}}}
+function answer(j){const it=st.q[st.p];if(!it||it.a)return;if(st.mode=='x')return answerX(j);const c=lev(it).c[it.k],good=j==it.k,sec=Q.id&&Q.go?Q.all-Q.left:0;hush();qstop();answerX(j);if(good){sfx(CMB[combo]?'combo':'ok',combo);if(sec&&sec<3&&!CMB[combo])face('Молния: '+sec.toFixed(1).replace('.',',')+' сек','up',1)}else{sfx('no');music(.16);if(AU.v)setTimeout(()=>{if(st&&st.q[st.p]==it)speak([['ru','Правильный ответ'],nm(c[0]),['ru',c[1]]])},420)}}
 function showX(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.v=='play'))history.pushState({v:'play',m:cur},'')}catch(e){}
  if(st.p>=st.q.length&&st.mode){$('site').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('site').hidden=true;$('play').hidden=false;
  $('bar').firstElementChild.style.width=st.p/st.q.length*100+'%';$('cnt').textContent=Math.min(st.p+1,st.q.length)+'/'+st.q.length;$('cnt').style.color=l.d?'#fff':K;if(st.mode=='x')$('cnt').textContent+=' · '+left();
@@ -3052,7 +3099,7 @@ function fin(l){const pc=Math.round(st.ok/st.all*100);done[st.i]=Math.max(done[s
  $('pan').innerHTML=`<h2>${win?'Енот теперь white hat':last?(cur?M[cur].t+' пройден':'Енот пойман'):'Уровень пройден'}</h2><p>Верных ответов: ${pc}%. ${pc>=100?'Ноль инцидентов. SOC может идти домой.':pc>=85?'Почти Tier 3.':pc>=65?'Tier 1, но с амбициями.':'Сеть пока взломана, зато теперь ясно где. Пройди ещё раз.'}</p><button id="nx">${last?'К модулю':'Дальше: '+L[st.i+1].n}</button>`;const i=st.i;$('nx').onclick=()=>last?leave():begin(i+1)}
 $('site').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;if(a.dataset.s){e.preventDefault();sect(a.dataset.s)}else if(a.dataset.m){e.preventDefault();visit('mod',+a.dataset.m)}});
 $('go').onclick=()=>{const p=plan(),go=!/Module 1$/.test($('go').textContent);visit('mod',cur);if(go)open1(p[0])};
-$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('ts').onclick=audio;$('vo').onclick=()=>{AU.v=AU.v?0:1;AU.k=1;saveA();vbtn();if(AU.v)narr();else hush()};$('dg').addEventListener('close',hush);$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
+$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('ts').onclick=audio;$('vo').onclick=()=>{AU.k=1;saveA();vbtn();audio()};$('dg').addEventListener('close',hush);$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
 $('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}redraw();$('mm').focus()};
 $('sc').onclick=()=>{const b=$('nx');if(b)b.click()};
 addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
