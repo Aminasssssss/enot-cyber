@@ -182,7 +182,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <details><summary>Где хранится мой прогресс?</summary><div><p>В браузере на этом устройстве. Если очистить данные сайта или открыть его в режиме инкогнито, прогресса там не будет.</p></div></details>
     <details class="nt"><summary>Как продолжить на другом устройстве?</summary><div><p>Открой «Рейтинг», нажми «Участвовать», затем «Скопировать код переноса». На другом устройстве вставь этот код в том же окне.</p></div></details>
     <details><summary>Что будет, если ошибиться?</summary><div><p>Игра объяснит разницу между терминами и ещё раз спросит через пару карточек. Ошибка попадёт в раздел «Мои ошибки».</p></div></details>
-    <details><summary>Можно убрать таймер или музыку?</summary><div><p>Да. Нажми значок динамика вверху во время игры: там выключается музыка, а время на вопрос можно увеличить до 20 секунд или убрать совсем.</p></div></details>
+    <details><summary>Можно убрать таймер или музыку?</summary><div><p>Да. Нажми на кружок таймера прямо во время вопроса: можно выбрать 10, 20, 30, 40 секунд, своё время или убрать таймер. Музыка выключается через значок динамика вверху.</p></div></details>
     <details><summary>Как включить озвучку?</summary><div><p>Во время игры нажми значок динамика вверху и включи «Читать карточки вслух». Одну карточку можно послушать кнопкой «Прочитать». Если такой кнопки нет, сайт открыт внутри другого приложения: открой его в Chrome или Safari.</p></div></details>
     <details><summary>Можно вернуться к прошлой карточке?</summary><div><p>Да, кнопкой «Назад» вверху. На баллы это не влияет.</p></div></details>
     <details class="nt"><summary>Собирает ли сайт данные?</summary><div><p>Только анонимный счётчик: случайный номер браузера, время захода и сколько уровней пройдено. Имени, почты и других личных данных нет. Ник виден в рейтинге, только если нажать «Участвовать».</p></div></details>
@@ -199,9 +199,16 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
 #play{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:12px;padding:10px 16px}
 #top button{min-height:44px;padding:4px 14px;font-weight:700}
-#qt{position:relative;height:0;z-index:1}#qt>*{position:absolute;bottom:12px;left:max(12px,calc(50vw - 380px));width:76px;height:76px}
-#qt b{display:grid;place-items:center;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
-#qr{transition:stroke-dashoffset .12s linear}#qt.hot{animation:pulse .5s ease-in-out infinite}#qt.hot #qr{stroke:#d93a3a}#qt.mid #qr{stroke:#f2a900}
+#qt{position:relative;height:0;z-index:3}
+#qb{position:absolute;bottom:12px;left:max(12px,calc(50vw - 380px));width:80px;height:100px;padding:0;border:0;background:none;border-radius:18px}
+#qb svg,#qb b{position:absolute;top:0;left:2px;width:76px;height:76px}#qb b{display:grid;place-items:center;font-size:27px;font-weight:900;font-variant-numeric:tabular-nums}
+#qb span{position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1;padding:5px 9px;border-radius:9px}
+#qs{position:absolute;bottom:120px;left:max(12px,calc(50vw - 380px));width:min(330px,calc(100vw - 24px));background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px 14px}
+.tq h3{margin:0 0 8px;font-size:17px;font-weight:900}.tq .tr4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.tq button{min-height:46px;padding:4px 6px;font-weight:700}
+.tq button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tq .own{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center;margin:8px 0;text-align:center;font-weight:900}.tq .off{width:100%}
+#pan .mo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:16px;font-weight:700}#pan .mo button{min-height:44px;padding:4px 12px;font-weight:700}
+#qr{transition:stroke-dashoffset .12s linear}#qt.hot #qb{animation:pulse .5s ease-in-out infinite}#qt.hot #qr{stroke:#d93a3a}#qt.mid #qr{stroke:#f2a900}
 #pan .nr{display:flex;gap:10px;margin-top:auto}#pan .nr #nx{flex:1;margin:0}#ag{font-weight:900;font-size:17px;min-height:54px;padding:8px 16px;display:flex;align-items:center;gap:8px}#ag svg{width:24px;height:22px}
 #pan .late{color:#b3202c;font-weight:900;font-size:20px}
 #top #vo{padding:0;width:48px;flex:none;display:grid;place-items:center;color:var(--ink)}#top #vo[hidden]{display:none}#vo svg{width:28px;height:24px}#vo .mt{display:none}#vo[aria-pressed=false] .wv{display:none}#vo[aria-pressed=false] .mt{display:block}#vo[aria-pressed=true]{background:#FFC93C}
@@ -240,7 +247,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
   <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><button id="vo" aria-pressed="false" aria-label="Звук, музыка и таймер"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 8.5H8L14 3.5V20.5L8 15.5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="wv" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 8.5Q20.4 12 18 15.5"/><path d="M21.6 5.5Q26 12 21.6 18.5"/></g><path class="mt" d="M18.5 8.5L25 15.5M25 8.5L18.5 15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span id="cb" hidden></span><span id="cnt"></span></div>
   <div id="sc"></div>
   <div id="rx" aria-hidden="true"></div>
-  <div id="qt" hidden><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="31" fill="#fff" stroke="#231942" stroke-width="4"/><circle id="qr" cx="36" cy="36" r="25" fill="none" stroke="#2f9e5b" stroke-width="8" stroke-dasharray="157" transform="rotate(-90 36 36)"/></svg><b id="qn" role="timer"></b></div>
+  <div id="qt" hidden><button id="qb" aria-expanded="false" aria-controls="qs" aria-label="Изменить время на вопрос"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="31" fill="#fff" stroke="#231942" stroke-width="4"/><circle id="qr" cx="36" cy="36" r="25" fill="none" stroke="#2f9e5b" stroke-width="8" stroke-dasharray="157" transform="rotate(-90 36 36)"/></svg><b id="qn" role="timer"></b><span>время</span></button><div id="qs" role="group" aria-label="Время на вопрос" hidden></div></div>
   <div id="pan" aria-live="polite"></div>
 </main>
 <div id="fx" aria-hidden="true"></div>
@@ -3032,12 +3039,18 @@ const music=(v)=>{try{if(!AU.m)v=0;if(!v&&!MU.id)return;ax=ax||new (window.Audio
  if(v&&!MU.id){MU.k=Math.random()*3|0;MU.s=0;MU.t=now+.05;MU.id=setInterval(beat,60);beat()}
  if(!v&&MU.id){clearInterval(MU.id);MU.id=0;MU.fast=0}}catch(e){}};
 /* таймер вопроса */
+const timeUI=()=>`<div class="tq"><h3>Время на вопрос</h3><div class="tr4">${[10,20,30,40].map(v=>`<button data-t="${v}" aria-pressed="${AU.t==v}">${v}</button>`).join('')}</div><div class="own"><button data-dt="-5" aria-label="Меньше на 5 секунд">−5</button><span>${AU.t?plur(AU.t,'секунда','секунды','секунд'):'без таймера'}</span><button data-dt="5" aria-label="Больше на 5 секунд">+5</button></div><button class="off" data-t="0" aria-pressed="${!AU.t}">Без таймера</button></div>`;
+const qmenu=v=>{$('qs').hidden=!v;$('qb').setAttribute('aria-expanded',!!v);if(v)$('qs').innerHTML=timeUI()};
+const setT=(v,stay)=>{AU.t=v;AU.k=1;saveA();const open=!$('qs').hidden,f=document.activeElement&&document.activeElement.dataset.dt;for(const e of document.querySelectorAll('.tq'))e.outerHTML=timeUI();
+ if(asking()){if(v){qstart();if(stay&&open)qmenu(1)}else qstop()}if(f){const b=document.querySelector(`.tq [data-dt="${f}"]`);if(b)b.focus({preventScroll:true})}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-dt]');if(t){if(t.dataset.dt)setT(Math.min(120,Math.max(5,(AU.t||10)+ +t.dataset.dt)),1);else{const v=+t.dataset.t;setT(v);const m=t.closest('.mo');if(m)m.textContent=`Готово, теперь ${plur(v,'секунда','секунды','секунд')} на вопрос.`}return}
+ if(e.target.closest('#qb')){qmenu($('qs').hidden);return}if(!$('qs').hidden&&!e.target.closest('#qs'))qmenu(0)});
 const Q={id:0,left:0,all:0,go:0,sec:0};
-const qstop=()=>{clearInterval(Q.id);Q.id=0;MU.fast=0;$('qt').hidden=true;$('qt').className=''};
+const qstop=()=>{clearInterval(Q.id);Q.id=0;MU.fast=0;qmenu(0);$('qt').hidden=true;$('qt').className=''};
 const qdraw=()=>{const n=Math.ceil(Q.left-1e-6);$('qn').textContent=n;$('qr').style.strokeDashoffset=157*(1-Q.left/Q.all);$('qt').className=n<=3?'hot':n<=6?'mid':''};
-const qlen=t=>AU.t+Math.min(6,Math.max(0,Math.round((t.length-90)/18)));
+const qlen=t=>AU.t+(AU.t>10?0:1)*Math.min(6,Math.max(0,Math.round((t.length-90)/18)));
 function qstart(){qstop();const it=st.q[st.p];if(!AU.t||st.mode=='x')return;const c=lev(it).c[it.k];Q.all=Q.left=qlen(it.t=='p'?c[1]:c[2]);Q.go=!(AU.v&&SS);Q.sec=99;Q.t0=0;$('qt').hidden=false;qdraw();const me=st,p=st.p;let w=0,last=Date.now();
- Q.id=setInterval(()=>{const now=Date.now(),dt=Math.min(.5,(now-last)/1e3);last=now;if(st!=me||st.p!=p)return qstop();if(document.hidden||$('dg').open)return;
+ Q.id=setInterval(()=>{const now=Date.now(),dt=Math.min(.5,(now-last)/1e3);last=now;if(st!=me||st.p!=p)return qstop();if(document.hidden||$('dg').open||!$('qs').hidden)return;
   if(!Q.go){w+=dt;if(w>14||(w>.8&&SS&&!SS.speaking))Q.go=1;else return}
   Q.left=Math.max(0,Q.left-dt);qdraw();const n=Math.ceil(Q.left);if(n<=3){MU.fast=1;if(n!=Q.sec&&n>0)sfx('tick')}Q.sec=n;if(!Q.left)late()},100)}
 function late(){qstop();const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return;it.a=1;st.all++;err[ekey(it)]=1;put('enotE',err);combo=0;$('cb').hidden=true;hush();
@@ -3045,6 +3058,7 @@ function late(){qstop();const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return
  $('sc').innerHTML=wrap(c[3]());st.q.splice(Math.min(st.p+4,st.q.length),0,{...it,a:0,o:0,t:'e'});keep();face('Время вышло, показываю','up',0,1);sfx('no');music(.16);
  $('op').insertAdjacentHTML('beforebegin',it.t=='p'?`<p class="late">Ответ: ${c[0]}</p>`:`<p><b>${c[0]}:</b> ${c[1]}</p>`);
  $('op').insertAdjacentHTML('afterend','<button id="nx">Понятно, дальше</button>');$('nx').onclick=next;$('nx').focus({preventScroll:true});
+ if(AU.t<40)$('op').insertAdjacentHTML('beforebegin',`<p class="mo">Дать больше секунд: ${[20,30,40].filter(v=>v>AU.t).map(v=>`<button data-t="${v}">${v}</button>`).join('')}</p>`);
  if(AU.v)setTimeout(()=>{if(st&&st.q[st.p]==it)speak([['ru','Правильный ответ'],nm(c[0]),...(it.t=='p'?[]:[['ru',c[1]]])])},420)}
 const vlist=l=>SS?SS.getVoices().filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l)):[];
 const vscore=v=>(/premium|enhanced|natural|neural|улучш|премиум/i.test(v.name)?8:0)+(/google|siri/i.test(v.name)?4:0)+(/milena|yuri|katya|samantha|daniel|dmitry|svetlana/i.test(v.name)?2:0)+(/compact|espeak/i.test(v.name+v.voiceURI)?-4:0);
@@ -3059,8 +3073,8 @@ function narr(f){if(!(AU.v||f)||!st||st.mode=='x')return;const it=st.q[st.p];if(
  const c=lev(it).c[it.k];if(it.t=='c'||it.a)speak([nm(c[0]),['ru',c[1]]]);else speak(it.t=='p'?[['ru',c[1].split('(ещё')[0]]]:[['en',c[2]]])}
 const vbtn=()=>{const b=$('vo');b.setAttribute('aria-pressed',!!(AU.v||AU.m||AU.s));b.title='Звук, музыка и таймер';b.classList.toggle('new',!AU.k)};
 function audio(){const vs=vlist('ru').sort((a,b)=>vscore(b)-vscore(a)),ch=(k,v,t)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${AU[k]==v}">${t}</button>`;
- dlg('Звук, музыка и таймер',`<label>Музыка на вопросах</label><div class="row">${ch('m',1,'Включена')}${ch('m',0,'Выключена')}</div><label>Время на вопрос</label><div class="row">${ch('t',10,'10 сек')}${ch('t',20,'20 сек')}${ch('t',0,'Без таймера')}</div><label>Звуки кнопок и ответов</label><div class="row">${ch('s',1,'Включены')}${ch('s',0,'Выключены')}</div>`+(SS?`<label>Читать карточки вслух</label><div class="row">${ch('v',1,'Да')}${ch('v',0,'Нет')}</div><label>Манера</label><div class="row">${ch('p','r','Енот')}${ch('p','n','Обычный голос')}</div><label>Скорость</label><div class="row">${ch('r',.85,'Медленно')}${ch('r',1,'Обычно')}${ch('r',1.25,'Быстро')}</div>${vs.length>1?`<label for="vs">Русский голос</label><select id="vs">${vs.map(v=>`<option${v==vbest('ru')?' selected':''}>${esc(v.name)}</option>`).join('')}</select>`:''}<div class="row"><button class="pri" id="vt">Послушать</button></div><p>Голос берётся с твоего устройства, поэтому на разных телефонах он звучит по-разному.${vs.length?'':' Русского голоса здесь не нашлось, его можно добавить в настройках устройства.'}</p>`:'<p>Этот браузер не умеет читать вслух. Если сайт открыт внутри Telegram или Instagram, открой его в Chrome или Safari.</p>'));
- $('dgb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;AU[k]=k=='p'?v:+v;if(k=='v')AU.k=1;saveA();vbtn();if(k=='v'&&!AU.v)hush();if(k=='m')music(AU.m&&asking()?.55:0);if(k=='t'){if(asking())qstart()}for(const x of $('dgb').querySelectorAll(`[data-k="${k}"]`))x.setAttribute('aria-pressed',x==b);if(k=='p'||k=='r')$('vt').click()};
+ dlg('Звук, музыка и таймер',`<label>Музыка на вопросах</label><div class="row">${ch('m',1,'Включена')}${ch('m',0,'Выключена')}</div>${timeUI()}<label>Звуки кнопок и ответов</label><div class="row">${ch('s',1,'Включены')}${ch('s',0,'Выключены')}</div>`+(SS?`<label>Читать карточки вслух</label><div class="row">${ch('v',1,'Да')}${ch('v',0,'Нет')}</div><label>Манера</label><div class="row">${ch('p','r','Енот')}${ch('p','n','Обычный голос')}</div><label>Скорость</label><div class="row">${ch('r',.85,'Медленно')}${ch('r',1,'Обычно')}${ch('r',1.25,'Быстро')}</div>${vs.length>1?`<label for="vs">Русский голос</label><select id="vs">${vs.map(v=>`<option${v==vbest('ru')?' selected':''}>${esc(v.name)}</option>`).join('')}</select>`:''}<div class="row"><button class="pri" id="vt">Послушать</button></div><p>Голос берётся с твоего устройства, поэтому на разных телефонах он звучит по-разному.${vs.length?'':' Русского голоса здесь не нашлось, его можно добавить в настройках устройства.'}</p>`:'<p>Этот браузер не умеет читать вслух. Если сайт открыт внутри Telegram или Instagram, открой его в Chrome или Safari.</p>'));
+ $('dgb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;AU[k]=k=='p'?v:+v;if(k=='v')AU.k=1;saveA();vbtn();if(k=='v'&&!AU.v)hush();if(k=='m')music(AU.m&&asking()?.55:0);for(const x of $('dgb').querySelectorAll(`[data-k="${k}"]`))x.setAttribute('aria-pressed',x==b);if(k=='p'||k=='r')$('vt').click()};
  if($('vs'))$('vs').onchange=()=>{AU.n=$('vs').value;saveA();$('vt').click()};
  if($('vt'))$('vt').onclick=()=>speak([['en','Honeypot'],['ru','Сервер-приманка. Выглядит настоящим, а внутри енота уже ждут.']])}
 if(SS)try{SS.getVoices();SS.addEventListener('voiceschanged',()=>{})}catch(e){}
@@ -3102,7 +3116,7 @@ $('go').onclick=()=>{const p=plan(),go=!/Module 1$/.test($('go').textContent);vi
 $('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('ts').onclick=audio;$('vo').onclick=()=>{AU.k=1;saveA();vbtn();audio()};$('dg').addEventListener('close',hush);$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
 $('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}redraw();$('mm').focus()};
 $('sc').onclick=()=>{const b=$('nx');if(b)b.click()};
-addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
+addEventListener('keydown',e=>{if(e.key=='Escape')qmenu(0);if(!st||$('dg').open||!$('qs').hidden)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({st,cur}));
 let first=0;try{first=+localStorage.getItem('enotM')||0}catch(e){}
