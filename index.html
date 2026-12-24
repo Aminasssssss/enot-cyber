@@ -149,14 +149,14 @@ h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8p
 #op .ok{background:#2f9e5b;color:#fff}#op .no{background:#d93a3a;color:#fff}#op .dim{opacity:.4}
 </style>
 <main id="play" hidden>
-  <div id="top"><button id="ex">Карта</button><div id="bar"><i></i></div><span id="cb" hidden></span><span id="cnt"></span></div>
+  <div id="top"><button id="ex">Карта</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><span id="cb" hidden></span><span id="cnt"></span></div>
   <div id="sc"></div>
   <div id="rx" aria-hidden="true"></div>
   <div id="pan" aria-live="polite"></div>
 </main>
 <div id="fx" aria-hidden="true"></div>
 <dialog id="dg" aria-labelledby="dgt"></dialog>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 {
 const K='#231942',$=i=>document.getElementById(i);
@@ -2878,7 +2878,7 @@ function home(){st=null;calm();const ne=eits().length,[ta,tb]=M.reduce((a,_,m)=>
  $('mm').textContent='Мемы: '+(fun?'вкл':'выкл');$('mm').setAttribute('aria-pressed',!!fun);paint({b:'#FFC93C',f:'#F2A900'});$('play').hidden=true;$('home').hidden=false;
  $('poster').innerHTML=wrap(B(228,42,120,160,'#fff3d1',4)+[0,1,2].map(r=>[0,1].map(c=>B(246+c*48,58+r*36,34,24,(r+c)%2?'#4db8ff':'#ffef9e',3)).join('')).join('')+door(288,202,.42)+rac(120,202,1.55,'','up')+key(182,62,1.1,'swing')+env(45,60,.8,'bob')+bug(372,70,.6,'bob')+(q=>say(390-(q.length*8.6+18)/2,24,q,q.length*8.6+18,'pop',15))(any(['я просто посмотреть','пароль подошёл с первого раза','это не я','а у вас открыто','я из IT-отдела'])));
  $('mods').innerHTML=M.map((m,i)=>`<button data-m="${i}" id="m${i}" aria-pressed="${i==cur}"><b><i>Module </i>${i+1}</b><span>${m.s}</span><em>${pcl(...mpc(i))}%</em><u style="width:${mpc(i)[0]/mpc(i)[1]*100}%"></u></button>`).join('')+`<p id="mt">${M[cur].t}: ${M[cur].s}</p>`;
- $('lv').innerHTML=L.map((l,i)=>`<button data-i="${i}" style="background:${l.b};color:${l.d?'#fff':K}"><b>${l.n}</b><span>${held(i)?`<span class="st">Остановка: ${held(i).p+1} из ${held(i).q.length}</span>`:i in done?`Пройден, верно ${done[i]}%`:l.c.length+(l.c.length<5?' термина':' терминов')}</span></button>`).join('');
+ $('lv').innerHTML=L.map((l,i)=>`<button data-i="${i}" style="background:${l.b};color:${l.d?'#fff':K}"><b>${l.n}</b><span>${held(i)?`<span class="st">Остановка: ${held(i).p+1} из ${held(i).q.length}</span>`:i in done?`Пройден, верно ${done[i]}%`:plur(l.c.length,'термин','термина','терминов')}</span></button>`).join('');
  const hs=L.map((_,i)=>[i,held(i)]).filter(x=>x[1]).sort((a,b)=>b[1].at-a[1].at)[0];if(hs){$('go').textContent='Продолжить: '+L[hs[0]].n;$('go').dataset.i=hs[0];return}
  const n=L.findIndex((l,i)=>!(i in done));$('go').textContent=n<0?'Пройти сначала':Object.keys(done).length?'Дальше: '+L[n].n:'Начать';$('go').dataset.i=n<0?0:n}
 function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
@@ -2888,12 +2888,14 @@ function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
  mix(c.map((_,k)=>k)).slice(0,6).forEach(k=>q.push({k,t:'e'}));
  st={i,q,p:0,ok:0,all:0};show()}
 const open1=i=>held(i)?resume(held(i)):begin(i);
-function show(){if(st.p>=st.q.length&&st.mode){$('home').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('home').hidden=true;$('play').hidden=false;
+function show(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.g))history.pushState({g:1},'')}catch(e){}
+ if(st.p>=st.q.length&&st.mode){$('home').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('home').hidden=true;$('play').hidden=false;
  $('bar').firstElementChild.style.width=st.p/st.q.length*100+'%';$('cnt').textContent=Math.min(st.p+1,st.q.length)+'/'+st.q.length;$('cnt').style.color=l.d?'#fff':K;if(st.mode=='x')$('cnt').textContent+=' · '+left();
  if(st.p>=st.q.length)return fin(l);
  const {k,t,o,m}=st.q[st.p],c=l.c[k];
  if(t=='m'){const x=m>99?GEN[m-100]:MEM[m];paint({b:'#D9C6FF',f:'#B79BFF'});$('cnt').style.color=K;$('sc').innerHTML=wrap(x[3]());$('pan').innerHTML=`<span class="tag">Перерыв на мем</span><h2>${x[0]}</h2><p>${x[1]}</p><p class="en">${x[2]}</p><button id="nx">Дальше</button>`;$('nx').onclick=next;$('nx').focus({preventScroll:true});return}
  if(t=='c'){$('sc').innerHTML=wrap(c[3]());$('pan').innerHTML=`<h2>${c[0]}</h2><p>${c[1]}</p><p class="en" lang="en">${c[2]}</p><button id="nx">Дальше</button>`;$('nx').onclick=next;$('nx').focus({preventScroll:true});return}
+ if(st.q[st.p].a){$('sc').innerHTML=wrap(c[3]());$('pan').innerHTML=`<h2>${c[0]}</h2><p>${c[1]}</p><p class="en" lang="en">${c[2]}</p><button id="nx">Дальше</button>`;$('nx').onclick=next;$('nx').focus({preventScroll:true});return}
  $('sc').innerHTML=t=='p'?wrap(c[3]()):wrap(rac(200,205,1.5,'bob','up')+T(290,90,'?',90,'#fff','pulse'));
  const near=l.c.map((_,j)=>j).filter(j=>j!=k).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k)).slice(0,5),opt=o||(st.q[st.p].o=mix([k,...mix(near).slice(0,3)]));
  $('pan').innerHTML=`<p lang="${t=='p'?'ru':'en'}">${t=='p'?c[1].split('(ещё')[0]:c[2]}</p><div id="op">${opt.map((j,n)=>`<button data-j="${j}" id="o${n}">${l.c[j][0]}</button>`).join('')}</div>`;
@@ -2907,6 +2909,7 @@ function answer(j){const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return;it.a
  $('sc').innerHTML=wrap(c[3]());st.q.splice(Math.min(st.p+4,st.q.length),0,{...it,a:0,o:0,t:'e'});
  const other=l.c[j];$('pan').firstElementChild.hidden=it.t=='p';$('op').insertAdjacentHTML('beforebegin',`<p><b>${c[0]}:</b> ${c[1]}</p><p><b>${other[0]}:</b> ${other[1]}</p>`);
  $('op').insertAdjacentHTML('afterend','<button id="nx">Понятно, дальше</button>');$('nx').onclick=next;$('nx').focus()}
+function prev(){if(!st||st.mode=='x'||!st.p||st.p>=st.q.length)return;st.p--;$('rx').innerHTML='';$('fx').innerHTML='';show()}
 function next(){st.p++;if(st.q[st.p]&&st.q[st.p].t!='p'&&st.q[st.p].t!='e')$('rx').innerHTML='';show()}
 function fin(l){const pc=Math.round(st.ok/st.all*100);done[st.i]=Math.max(done[st.i]||0,pc);save();drop(sk());mark();sync();const last=st.i==L.length-1,win=last&&cur==1;
  $('cnt').textContent='';if(pc>=65)boom(46);$('sc').innerHTML=wrap(win?rac(200,205,1.4,'bob','up')+hat(200,62,1.15,'bob','#fff')+shield(315,125,1.3,'pulse')+shield(85,125,1.3,'pulse','#2f9e5b'):last&&!cur?rac(200,205,1.4,'','down')+[0,1,2,3,4,5].map(i=>D(`M${125+i*30} 40V210`,undefined,7)).join('')+D('M110 40H290M110 210H290',undefined,9):rac(200,205,1.5,'bob','up')+crown(200,42,1.6,'pop')+coin(90,90,1.2,'bob')+coin(315,90,1.2,'bob'));
@@ -2914,10 +2917,10 @@ function fin(l){const pc=Math.round(st.ok/st.all*100);done[st.i]=Math.max(done[s
 $('mods').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.m);home();$('m'+cur).focus();bag=[]}};
 $('lv').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};
 $('go').onclick=()=>open1(+$('go').dataset.i);
-$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=home;
+$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=home;$('bk0').onclick=prev;addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st)home()});
 $('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}home();$('mm').focus()};
 $('sc').onclick=()=>{const b=$('nx');if(b)b.click()};
-addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
+addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({st,cur}));
 let first=0;try{first=+localStorage.getItem('enotM')||0}catch(e){}
