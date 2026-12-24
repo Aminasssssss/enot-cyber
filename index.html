@@ -73,6 +73,7 @@ svg .ms{animation:ms .35s cubic-bezier(.2,1.4,.5,1) both}
 #dg .fd{display:block;width:100%;text-align:left;margin:0 0 8px;line-height:1.3}#dg .fd small{display:block;font-size:14px}
 #dg .sn{height:220px;border-radius:14px;overflow:hidden;margin:0 0 10px}
 #dg [aria-pressed=true]{background:var(--ink);color:#fff}
+#dg select{font:inherit;color:inherit;width:100%;min-height:48px;border:3px solid var(--ink);border-radius:14px;background:#fff;padding:4px 10px}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 #site a{color:inherit}
 #hd{position:sticky;top:0;z-index:4;background:#fff;border-bottom:4px solid var(--ink)}
@@ -173,6 +174,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <div class="tr"><div><h3>Мои ошибки</h3><p>Повтор только тех терминов, где был неверный ответ.</p></div><button id="tr">Ошибок пока нет</button></div>
     <div class="tr"><div><h3>Пробный экзамен</h3><p>40 вопросов по всем модулям, 40 минут. В конце видно слабые места.</p></div><button id="tx">Начать экзамен</button></div>
     <div class="tr"><div><h3>Найти термин</h3><p>Поиск по всем карточкам, на русском и английском.</p></div><button id="tf">Открыть поиск</button></div>
+    <div class="tr"><div><h3>Голос и звуки</h3><p>Енот может читать карточки вслух. Звуки кнопок и ответов настраиваются отдельно.</p></div><button id="ts">Настроить</button></div>
     <div class="tr"><div><h3>Мемы между карточками</h3><p>Короткие перерывы по теме модуля. Если отвлекают, их можно убрать.</p></div><button id="mm" aria-pressed="true">Мемы: вкл</button></div>
   </div></div></section>
   <section id="rate" class="sec"><div class="w"><h2>Рейтинг</h2><p class="sub">Уровень на 100% даёт 100 баллов. Считается лучший результат.</p><div class="bx" id="t5"><p>Загружаю...</p></div><button id="tb" class="btn pri">Участвовать</button></div></section>
@@ -180,6 +182,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
     <details><summary>Где хранится мой прогресс?</summary><div><p>В браузере на этом устройстве. Если очистить данные сайта или открыть его в режиме инкогнито, прогресса там не будет.</p></div></details>
     <details class="nt"><summary>Как продолжить на другом устройстве?</summary><div><p>Открой «Рейтинг», нажми «Участвовать», затем «Скопировать код переноса». На другом устройстве вставь этот код в том же окне.</p></div></details>
     <details><summary>Что будет, если ошибиться?</summary><div><p>Игра объяснит разницу между терминами и ещё раз спросит через пару карточек. Ошибка попадёт в раздел «Мои ошибки».</p></div></details>
+    <details><summary>Как включить озвучку?</summary><div><p>Во время игры нажми значок динамика вверху. Голос, скорость и звуки меняются в разделе «Тренировка», карточка «Голос и звуки». Если динамика нет, сайт открыт внутри другого приложения: открой его в Chrome или Safari.</p></div></details>
     <details><summary>Можно вернуться к прошлой карточке?</summary><div><p>Да, кнопкой «Назад» вверху. На баллы это не влияет.</p></div></details>
     <details class="nt"><summary>Собирает ли сайт данные?</summary><div><p>Только анонимный счётчик: случайный номер браузера, время захода и сколько уровней пройдено. Имени, почты и других личных данных нет. Ник виден в рейтинге, только если нажать «Участвовать».</p></div></details>
     <details><summary>Хватит ли этого для экзамена?</summary><div><p>Игра помогает запомнить термины. После модуля стоит решить вопросы практики, ссылка есть на странице каждого модуля.</p></div></details>
@@ -195,6 +198,9 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
 #play{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:12px;padding:10px 16px}
 #top button{min-height:44px;padding:4px 14px;font-weight:700}
+#top #vo{padding:0;width:48px;flex:none;display:grid;place-items:center;color:var(--ink)}#top #vo[hidden]{display:none}#vo svg{width:28px;height:24px}#vo .mt{display:none}#vo[aria-pressed=false] .wv{display:none}#vo[aria-pressed=false] .mt{display:block}#vo[aria-pressed=true]{background:#FFC93C}
+#vo.on .wv path{animation:blink2 .5s linear infinite}#vo.on .wv path+path{animation-delay:.25s}#vo.new{animation:pulse 1s ease-in-out 6}
+@media (max-width:480px){#top{gap:8px;padding:10px 12px}#top button{padding:4px 10px}#cnt{font-size:15px}}
 #bar{flex:1;height:16px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}
 #cnt{font-weight:900;font-variant-numeric:tabular-nums}
@@ -225,7 +231,7 @@ details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
 #op .ok{background:#2f9e5b;color:#fff}#op .no{background:#d93a3a;color:#fff}#op .dim{opacity:.4}
 </style>
 <main id="play" hidden>
-  <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><span id="cb" hidden></span><span id="cnt"></span></div>
+  <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><button id="vo" aria-pressed="false" aria-label="Озвучка"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M3 8.5H8L14 3.5V20.5L8 15.5H3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="wv" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 8.5Q20.4 12 18 15.5"/><path d="M21.6 5.5Q26 12 21.6 18.5"/></g><path class="mt" d="M18.5 8.5L25 15.5M25 8.5L18.5 15.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button><span id="cb" hidden></span><span id="cnt"></span></div>
   <div id="sc"></div>
   <div id="rx" aria-hidden="true"></div>
   <div id="pan" aria-live="polite"></div>
@@ -2978,7 +2984,7 @@ function drawMod(){const m=M[cur],[a,b]=mpc(cur),l0=m.L[(COV[cur]||[1])[0]],p=pl
  $('lv').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};$('go2').onclick=()=>open1(+$('go2').dataset.i)}
 let view='home';
 const redraw=()=>view=='mod'?drawMod():drawHome();
-function draw(v,m){st=null;calm();view=v;if(v=='mod'&&m!=cur){load(m);bag=[]}paint({b:'#FFF3D1',f:'#F2A900'});$('play').hidden=true;$('site').hidden=false;$('home').hidden=v!='home';$('modp').hidden=v!='mod';redraw();document.title=(v=='mod'?`Module ${cur+1}: ${M[cur].s} | `:'')+'Енот взламывает офис'}
+function draw(v,m){st=null;hush();calm();view=v;if(v=='mod'&&m!=cur){load(m);bag=[]}paint({b:'#FFF3D1',f:'#F2A900'});$('play').hidden=true;$('site').hidden=false;$('home').hidden=v!='home';$('modp').hidden=v!='mod';redraw();document.title=(v=='mod'?`Module ${cur+1}: ${M[cur].s} | `:'')+'Енот взламывает офис'}
 const urlv=()=>{const h=/^#\/module\/(\d+)/.exec(location.hash);return h&&M[h[1]-1]?['mod',h[1]-1]:['home',0]};
 const visit=(v,m,rep)=>{if(view=='home'&&!$('site').hidden)hy=scrollY;try{history[rep?'replaceState':'pushState']({v,m},'',v=='mod'?'#/module/'+(m+1):'#/')}catch(e){}draw(v,m);scrollTo(0,0)};
 const sect=id=>{if(view!='home'||$('site').hidden)visit('home',0);if(id=='top')scrollTo({top:0,behavior:'smooth'});else{const e=$(id);scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>760?66:0),behavior:'smooth'})}};
@@ -2990,7 +2996,35 @@ function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
  mix(c.map((_,k)=>k)).slice(0,6).forEach(k=>q.push({k,t:'e'}));
  st={i,q,p:0,ok:0,all:0};show()}
 const open1=i=>held(i)?resume(held(i)):begin(i);
-function show(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.v=='play'))history.pushState({v:'play',m:cur},'')}catch(e){}
+/* ---------- голос и звуки ---------- */
+const AU={s:1,v:0,p:'r',r:1,n:'',...got('enotA',{})},SS=window.speechSynthesis&&window.SpeechSynthesisUtterance?speechSynthesis:null;
+let ax=null,said=0;
+const saveA=()=>put('enotA',AU);
+const tone=(f,t=0,d=.12,ty='triangle',v=.16,f2)=>{const o=ax.createOscillator(),g=ax.createGain(),a=ax.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,a);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a+d);g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(g).connect(ax.destination);o.start(a);o.stop(a+d+.03)};
+const SF={tap:()=>tone(520,0,.05,'sine',.1,700),ok:n=>{const k=Math.pow(2,Math.min(n,12)/12);tone(523*k,0,.12);tone(784*k,.09,.2)},no:()=>{tone(230,0,.16,'triangle',.2,170);tone(165,.13,.24,'triangle',.18,120)},combo:()=>[659,784,988,1319].forEach((f,i)=>tone(f,i*.07,.16)),win:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.24));tone(1319,.46,.5,'triangle',.14)},meme:()=>{tone(392,0,.09,'square',.05);tone(587,.1,.09,'square',.05);tone(494,.2,.16,'square',.05)}};
+const sfx=(n,a)=>{if(!AU.s)return;try{ax=ax||new (window.AudioContext||window.webkitAudioContext)();if(ax.state=='suspended')ax.resume();SF[n](a)}catch(e){}};
+const vlist=l=>SS?SS.getVoices().filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(l)):[];
+const vscore=v=>(/premium|enhanced|natural|neural|улучш|премиум/i.test(v.name)?8:0)+(/google|siri/i.test(v.name)?4:0)+(/milena|yuri|katya|samantha|daniel|dmitry|svetlana/i.test(v.name)?2:0)+(/compact|espeak/i.test(v.name+v.voiceURI)?-4:0);
+const vbest=l=>(l=='ru'&&vlist('ru').find(v=>v.name==AU.n))||vlist(l).sort((a,b)=>vscore(b)-vscore(a))[0];
+const plain=t=>{const d=document.createElement('textarea');d.innerHTML=String(t).replace(/<[^>]*>/g,' ');return d.value.replace(/→/g,', ').replace(/[«»"●]/g,'').replace(/\s*×\s*/g,' умножить на ').replace(/\s*≠\s*/g,' не равно ').replace(/\s+/g,' ').trim()};
+const hush=()=>{said++;if(SS)SS.cancel();$('vo').classList.remove('on')};
+const speak=a=>{if(!SS)return;hush();const me=said;setTimeout(()=>{if(me!=said)return;a.filter(x=>x[1]).forEach(([l,t],i,q)=>{const u=new SpeechSynthesisUtterance(plain(t)),v=vbest(l);u.lang=v?v.lang:l=='ru'?'ru-RU':'en-US';if(v)u.voice=v;u.pitch=AU.p=='r'?1.22:1;u.rate=(l=='en'?.92:1)*AU.r;u.onstart=()=>{if(me==said)$('vo').classList.add('on')};if(i==q.length-1)u.onend=u.onerror=()=>{if(me==said)$('vo').classList.remove('on')};SS.speak(u)})},70)};
+const lang=t=>/[а-яё]/i.test(t)?'ru':'en';
+const nm=t=>[lang(t),t.replace(/\s*\((definition|strategy|rating|event|scan|automation|tool|role|meta|IR|DR|data type|CVSS|SIEM|GUI|natural|disaster|goal|community|as analyzer|Diamond)\)/,'')];
+function narr(){if(!AU.v||!st||st.mode=='x')return;const it=st.q[st.p];if(!it)return;if(it.t=='m'){const x=it.m>99?GEN[it.m-100]:MEM[it.m];return speak([['ru',x[0]+'. '+x[1]]])}
+ const c=lev(it).c[it.k];if(it.t=='c'||it.a)speak([nm(c[0]),['ru',c[1]]]);else speak(it.t=='p'?[['ru',c[1].split('(ещё')[0]]]:[['en',c[2]]])}
+const vbtn=()=>{const b=$('vo');b.hidden=!SS||(st&&st.mode=='x');b.setAttribute('aria-pressed',!!AU.v);b.title=AU.v?'Озвучка включена':'Озвучка выключена';b.classList.toggle('new',!AU.v&&!AU.k)};
+function audio(){const vs=vlist('ru').sort((a,b)=>vscore(b)-vscore(a)),ch=(k,v,t)=>`<button data-k="${k}" data-v="${v}" aria-pressed="${AU[k]==v}">${t}</button>`;
+ dlg('Голос и звуки',`<label>Звуки кнопок и ответов</label><div class="row">${ch('s',1,'Включены')}${ch('s',0,'Выключены')}</div>`+(SS?`<label>Читать карточки вслух</label><div class="row">${ch('v',1,'Да')}${ch('v',0,'Нет')}</div><label>Манера</label><div class="row">${ch('p','r','Енот')}${ch('p','n','Обычный голос')}</div><label>Скорость</label><div class="row">${ch('r',.85,'Медленно')}${ch('r',1,'Обычно')}${ch('r',1.25,'Быстро')}</div>${vs.length>1?`<label for="vs">Русский голос</label><select id="vs">${vs.map(v=>`<option${v==vbest('ru')?' selected':''}>${esc(v.name)}</option>`).join('')}</select>`:''}<div class="row"><button class="pri" id="vt">Послушать</button></div><p>Голос берётся с твоего устройства, поэтому на разных телефонах он звучит по-разному.${vs.length?'':' Русского голоса здесь не нашлось, его можно добавить в настройках устройства.'}</p>`:'<p>Этот браузер не умеет читать вслух. Если сайт открыт внутри Telegram или Instagram, открой его в Chrome или Safari.</p>'));
+ $('dgb').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,v=b.dataset.v;AU[k]=k=='p'?v:+v;if(k=='v')AU.k=1;saveA();vbtn();if(k=='v'&&!AU.v)hush();for(const x of $('dgb').querySelectorAll(`[data-k="${k}"]`))x.setAttribute('aria-pressed',x==b);if(k=='p'||k=='r')$('vt').click()};
+ if($('vs'))$('vs').onchange=()=>{AU.n=$('vs').value;saveA();$('vt').click()};
+ if($('vt'))$('vt').onclick=()=>speak([['en','Honeypot'],['ru','Сервер-приманка. Выглядит настоящим, а внутри енота уже ждут.']])}
+if(SS)try{SS.getVoices();SS.addEventListener('voiceschanged',()=>{})}catch(e){}
+document.addEventListener('click',e=>{const b=e.target.closest('button,a,summary');if(b&&!(b.parentElement&&b.parentElement.id=='op'&&st&&st.mode!='x'))sfx('tap')},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+function show(){hush();vbtn();showX();if(!st)return;const it=st.q[st.p];if(!it)sfx('win');else if(it.t=='m')sfx('meme');narr()}
+function answer(j){const it=st.q[st.p];if(!it||it.a)return;if(st.mode=='x')return answerX(j);const c=lev(it).c[it.k],good=j==it.k;hush();answerX(j);if(good)sfx(CMB[combo]?'combo':'ok',combo);else{sfx('no');if(AU.v)setTimeout(()=>{if(st&&st.q[st.p]==it)speak([['ru','Правильный ответ'],nm(c[0]),['ru',c[1]]])},420)}}
+function showX(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.v=='play'))history.pushState({v:'play',m:cur},'')}catch(e){}
  if(st.p>=st.q.length&&st.mode){$('site').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('site').hidden=true;$('play').hidden=false;
  $('bar').firstElementChild.style.width=st.p/st.q.length*100+'%';$('cnt').textContent=Math.min(st.p+1,st.q.length)+'/'+st.q.length;$('cnt').style.color=l.d?'#fff':K;if(st.mode=='x')$('cnt').textContent+=' · '+left();
  if(st.p>=st.q.length)return fin(l);
@@ -3002,7 +3036,7 @@ function show(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(
  const near=l.c.map((_,j)=>j).filter(j=>j!=k).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k)).slice(0,5),opt=o||(st.q[st.p].o=mix([k,...mix(near).slice(0,3)]));
  $('pan').innerHTML=`<p lang="${t=='p'?'ru':'en'}">${t=='p'?c[1].split('(ещё')[0]:c[2]}</p><div id="op">${opt.map((j,n)=>`<button data-j="${j}" id="o${n}">${l.c[j][0]}</button>`).join('')}</div>`;
  $('op').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.j)}}
-function answer(j){const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return;it.a=1;st.all++;const good=j==it.k;
+function answerX(j){const it=st.q[st.p],l=lev(it),c=l.c[it.k];if(it.a)return;it.a=1;st.all++;const good=j==it.k;
  if(st.mode=='x'){it.g=good?1:0;if(good)st.ok++;return next()}
  if(!good)err[ekey(it)]=1;else if(st.mode=='r')delete err[ekey(it)];put('enotE',err);keep();
  for(const b of $('op').children){const x=+b.dataset.j;b.className=x==it.k?'ok':x==j?'no':'dim'}
@@ -3018,7 +3052,7 @@ function fin(l){const pc=Math.round(st.ok/st.all*100);done[st.i]=Math.max(done[s
  $('pan').innerHTML=`<h2>${win?'Енот теперь white hat':last?(cur?M[cur].t+' пройден':'Енот пойман'):'Уровень пройден'}</h2><p>Верных ответов: ${pc}%. ${pc>=100?'Ноль инцидентов. SOC может идти домой.':pc>=85?'Почти Tier 3.':pc>=65?'Tier 1, но с амбициями.':'Сеть пока взломана, зато теперь ясно где. Пройди ещё раз.'}</p><button id="nx">${last?'К модулю':'Дальше: '+L[st.i+1].n}</button>`;const i=st.i;$('nx').onclick=()=>last?leave():begin(i+1)}
 $('site').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;if(a.dataset.s){e.preventDefault();sect(a.dataset.s)}else if(a.dataset.m){e.preventDefault();visit('mod',+a.dataset.m)}});
 $('go').onclick=()=>{const p=plan(),go=!/Module 1$/.test($('go').textContent);visit('mod',cur);if(go)open1(p[0])};
-$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
+$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('ts').onclick=audio;$('vo').onclick=()=>{AU.v=AU.v?0:1;AU.k=1;saveA();vbtn();if(AU.v)narr();else hush()};$('dg').addEventListener('close',hush);$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
 $('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}redraw();$('mm').focus()};
 $('sc').onclick=()=>{const b=$('nx');if(b)b.click()};
 addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
