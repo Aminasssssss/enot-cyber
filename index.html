@@ -7,6 +7,8 @@
 <meta name="description" content="Игра для подготовки к Cyber Security Fundamentals: 27 модулей, 2111 карточек с картинками, пробный экзамен и рейтинг.">
 <meta property="og:title" content="Енот взламывает офис">
 <meta property="og:description" content="27 модулей Cyber Security Fundamentals в картинках, с пробным экзаменом и рейтингом.">
+<meta property="og:image" content="https://aminasssssss.github.io/enot-cyber/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap">
 <style>
@@ -53,29 +55,7 @@ svg .ms{animation:ms .35s cubic-bezier(.2,1.4,.5,1) both}
 </head>
 <body>
 <style>
-#home{min-height:100%;display:flex;flex-direction:column}
-#poster{height:min(46vh,400px);overflow:hidden}
-#home .in{flex:1;background:var(--fl);padding:20px max(16px,calc(50vw - 440px)) 36px}
-h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
-#home p{margin:0 0 18px;max-width:60ch}
-#mods{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-#mods button{text-align:left;padding:8px 16px;line-height:1.2}
-#mods b{display:block;font-weight:900;font-size:18px}
-#mods span{font-size:14px}
-#mods [aria-pressed=true]{background:var(--ink);color:#fff}
-#mods i{font-style:normal}#mt{display:none}
-@media (max-width:640px){#mods{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}#mods button{padding:0;min-height:46px;min-width:0;text-align:center}#mods i,#mods span{display:none}#mt{display:block;grid-column:1/-1;margin:6px 0 0;font-weight:700;font-size:18px}}
-#go{display:inline-block}
-#ov{margin:0 0 16px;max-width:560px}#ov .ln{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:700;margin-bottom:6px}
 .pb{height:16px;border:3px solid var(--ink);border-radius:9px;background:#fff;overflow:hidden}.pb i{display:block;height:100%;background:var(--ink)}
-#mods button{position:relative;overflow:hidden;padding-bottom:14px}
-#mods em{position:absolute;right:10px;top:9px;font-style:normal;font-weight:700;font-size:14px}
-#mods b{padding-right:48px}
-#mods u{position:absolute;left:0;bottom:0;height:6px;background:#2f9e5b}
-#mods [aria-pressed=true] u{background:#7ed6a0}
-#tl{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}#tl button,#pr{font-weight:700}
-#pr{display:inline-block;margin:0 0 14px;color:var(--ink)}
-#lv .st{font-weight:700}
 #dg{border:4px solid var(--ink);border-radius:20px;color:var(--ink);background:#fff;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto}
 #dg::backdrop{background:#231942aa}
 #dg h2{margin:0;font-weight:900;font-size:26px;line-height:1.1}#dg p{margin:8px 0}
@@ -93,28 +73,123 @@ h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8p
 #dg .fd{display:block;width:100%;text-align:left;margin:0 0 8px;line-height:1.3}#dg .fd small{display:block;font-size:14px}
 #dg .sn{height:220px;border-radius:14px;overflow:hidden;margin:0 0 10px}
 #dg [aria-pressed=true]{background:var(--ink);color:#fff}
-@media (max-width:640px){#mods b{padding:0;font-size:17px}#mods button{padding:2px 0 8px;min-height:56px;line-height:1.25}#mods em{position:static;display:block;font-size:12px;line-height:1}#go{width:100%}}
-#lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-#lv button{display:grid;gap:2px;text-align:left;padding:12px 14px;min-height:92px;align-content:space-between;transition:transform .15s}
-#lv button:hover{transform:translateY(-3px)}
-#lv b{font-weight:900;font-size:19px;line-height:1.15}
-#lv span{font-size:14px}
-#go{background:var(--ink);color:#fff;font-weight:900;font-size:20px;padding:12px 26px;margin-bottom:22px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+#site a{color:inherit}
+#hd{position:sticky;top:0;z-index:4;background:#fff;border-bottom:4px solid var(--ink)}
+#hd .w{display:flex;align-items:center;gap:6px 24px;min-height:64px;flex-wrap:wrap}
+.lg{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;margin-right:auto}
+.lg svg{width:40px;height:40px;flex:none}
+#hd nav{display:flex;gap:4px}
+#hd nav a{font-weight:700;text-decoration:none;padding:10px 12px;border-radius:12px}
+#hd nav a:hover{background:#FFE9AE}
+#site a:focus-visible,summary:focus-visible{outline:4px solid #4db8ff;outline-offset:2px}
+.sec{padding:56px 0}
+.sec h2{font-weight:900;font-size:clamp(28px,4.4vw,40px);line-height:1.08;margin:0 0 8px;text-wrap:balance}
+.sec .sub{margin:0 0 26px;font-size:18px;max-width:58ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;min-height:56px;padding:10px 26px;border:3px solid var(--ink);border-radius:16px;text-decoration:none;background:#fff}
+.btn.pri{background:var(--ink);color:#fff!important}
+#hero{background:linear-gradient(#FFC93C 0 78%,#F2A900 78%);border-bottom:4px solid var(--ink);--fl:#F2A900;overflow:hidden}
+#hero .w{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;align-items:center;min-height:440px}
+#hero h1{font-weight:900;font-size:clamp(38px,6vw,62px);line-height:1;margin:0 0 14px;text-wrap:balance}
+#hero p{font-size:20px;margin:0 0 20px;max-width:38ch}
+#poster{height:400px;align-self:end}#hero .w>div:first-child{position:relative;z-index:1;padding:36px 0}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+#ov{margin:0 0 20px;max-width:440px}.ln{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;margin-bottom:6px}
+#how{background:#fff}
+.st3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.st3 .cv{border:3px solid var(--ink);border-radius:18px;margin-bottom:14px}
+.st3 h3,.tr h3{font-weight:900;font-size:22px;margin:0 0 4px;line-height:1.15}.st3 p,.tr p{margin:0}
+.cv{aspect-ratio:16/10;overflow:hidden}
+.cv svg *{animation:none!important}
+a:hover>.cv svg .bob,button:hover>.cv svg .bob,.st3 .cv svg .bob{animation:bob 1.6s ease-in-out infinite!important}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.jump a{font-weight:700;font-size:15px;text-decoration:none;border:3px solid var(--ink);border-radius:999px;padding:7px 14px;background:#fff}
+.gr{font-weight:900;font-size:24px;margin:34px 0 14px;scroll-margin-top:84px}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:18px}
+.mc{display:flex;flex-direction:column;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;text-decoration:none;transition:transform .15s;text-align:left;padding:0;min-height:0}
+.mc:hover{transform:translateY(-4px)}
+.mc .cv{border-bottom:3px solid var(--ink)}
+.mc .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px;flex:1}
+.mc small{font-size:14px;font-weight:700}
+.mc b{font-weight:900;font-size:19px;line-height:1.15}
+.mc span{font-size:15px;line-height:1.35}
+.mc .ft{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.mc .pb{flex:1;height:12px;border-width:2px}.mc .pb i{background:#2f9e5b}
+#train{background:#D9C6FF;border-block:4px solid var(--ink)}
+.trs{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.tr{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.tr button{margin-top:auto;font-weight:900}
+#tr:disabled{opacity:.55;cursor:default}
+#rate .bx{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px;max-width:620px;margin-bottom:18px}
+#t5 ol{list-style:none;margin:0;padding:0}#t5 li{display:flex;gap:12px;padding:10px 12px;border-radius:12px}
+#t5 li:nth-child(odd){background:#fff3d1}#t5 li.me{background:#FFC93C}#t5 li span{flex:1;overflow-wrap:anywhere;font-weight:700}#t5 li b,#t5 li i{font-style:normal;font-weight:900;font-variant-numeric:tabular-nums}#t5 p{margin:6px 10px}
+#faq{background:#fff;border-top:4px solid var(--ink)}
+details{border:3px solid var(--ink);border-radius:16px;background:#fff;margin:0 0 10px}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:13px 18px}
+details>div{padding:0 18px 14px;max-width:68ch}details p{margin:0}
+#ft{background:#231942;color:#fff;padding:44px 0 30px}
+#ft .g{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+#ft p{margin:10px 0 0;max-width:42ch}#ft h3{font-size:17px;font-weight:900;margin:0 0 8px}
+#ft ul{list-style:none;margin:0;padding:0}#ft li a{display:inline-block;padding:5px 0}
+#ft .lo{max-width:none;border-top:2px solid #ffffff33;margin-top:28px;padding-top:16px;font-size:15px}
+#mh{border-bottom:4px solid var(--ink)}
+#mh .w{display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center;padding-block:30px}
+.bc{font-weight:700;margin:0 0 12px;font-size:16px}
+#mh h1{font-weight:900;font-size:clamp(30px,4.6vw,48px);line-height:1.04;margin:0 0 10px;text-wrap:balance}
+#mh p.d{font-size:19px;margin:0 0 18px;max-width:46ch}
+#mh .cv{border:3px solid var(--ink);border-radius:22px}
+#mh .pbx{max-width:440px;margin:0 0 18px}
+#lv .mc .tx{gap:6px}
+.gl dt{font-weight:900;margin-top:12px}.gl dd{margin:0}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:760px){
+ #hd{position:static}#hd .w{padding-block:10px 6px}#hd nav{width:100%;justify-content:space-between;gap:0}#hd nav a{padding:10px 6px;font-size:16px}
+ .sec{padding:40px 0}
+ #hero .w{grid-template-columns:1fr;padding-top:26px;gap:8px}#poster{height:250px}#hero .btn{flex:1 1 auto}
+ #hero{background:linear-gradient(#FFC93C 0 calc(100% - 50px),#F2A900 calc(100% - 50px))}
+ .st3,.trs,#ft .g,#mh .w{grid-template-columns:1fr}
+ #mh .cv{order:-1}
+ .gd{grid-template-columns:1fr;gap:12px}
+ .gd .mc{flex-direction:row}.gd .mc .cv{width:122px;flex:none;aspect-ratio:auto;border-bottom:0;border-right:3px solid var(--ink)}
+ .pn .btn{flex:1 1 100%}
+ .jump{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:2px 20px 8px}.jump a{white-space:nowrap;flex:none}
+ .st3{gap:16px}.st3 li{display:grid;grid-template-columns:112px 1fr;column-gap:14px;align-items:start}.st3 .cv{grid-row:1/3;margin:0;border-radius:14px}.st3 h3{font-size:19px;align-self:end}
+ #hero .w>div:first-child{padding:0}#hero p{font-size:18px}#mh .cv{display:none}#mh .btn{width:100%}
+ .trs{gap:12px}.tr{padding:16px}.tr button{width:100%}
+}
 </style>
+<div id="site">
+<header id="hd"><div class="w"><a class="lg" href="#/" data-s="top"><svg viewBox="0 0 64 64" stroke="#231942" stroke-width="3" aria-hidden="true"><circle cx="14" cy="16" r="9" fill="#8b95aa"/><circle cx="50" cy="16" r="9" fill="#8b95aa"/><ellipse cx="32" cy="35" rx="28" ry="23" fill="#8b95aa"/><g stroke="none"><ellipse cx="32" cy="26" rx="13" ry="11" fill="#e9edf5"/><ellipse cx="19" cy="35" rx="13" ry="9" fill="#231942"/><ellipse cx="45" cy="35" rx="13" ry="9" fill="#231942"/><ellipse cx="32" cy="46" rx="11" ry="8" fill="#e9edf5"/><circle cx="21" cy="35" r="4.5" fill="#fff"/><circle cx="43" cy="35" r="4.5" fill="#fff"/><ellipse cx="32" cy="42" rx="4" ry="3" fill="#231942"/></g></svg>Енот взламывает офис</a><nav aria-label="Разделы"><a href="#/" data-s="modules">Модули</a><a href="#/" data-s="train">Тренировка</a><a href="#/" data-s="rate" class="nt">Рейтинг</a><a href="#/" data-s="faq">Вопросы</a></nav></div></header>
 <main id="home">
-  <div id="poster"></div>
-  <div class="in">
+  <section id="hero"><div class="w"><div>
     <h1>Енот взламывает офис</h1>
-    <p>Смотри сцену, жми дальше, потом угадывай термин. Ошибка не страшна: термин вернётся ещё раз.</p>
+    <p>Весь курс Cyber Security Fundamentals в картинках. Смотри сцену, запоминай термин, проверяй себя.</p>
     <div id="ov"></div>
-    <button id="go">Начать</button>
-    <div id="mods"></div>
-    
-    <div id="tl"><button id="tr">Мои ошибки</button><button id="tx">Пробный экзамен</button><button id="tb">Рейтинг</button><button id="tf">Найти термин</button><button id="mm" aria-pressed="true">Мемы: вкл</button></div>
-    <a id="pr" target="_blank" rel="noopener">Вопросы практики по этому модулю</a>
-    <div id="lv"></div>
-  </div>
+    <div class="cta"><button id="go" class="btn pri">Начать</button><a class="btn" href="#/" data-s="modules">Выбрать модуль</a></div>
+  </div><div id="poster"></div></div></section>
+  <section id="how" class="sec"><div class="w"><h2>Как пользоваться</h2><p class="sub">Регистрация не нужна. Прогресс сохраняется сам, можно закрыть и вернуться.</p><ol class="st3" id="st3"></ol></div></section>
+  <section id="modules" class="sec"><div class="w"><h2>Модули</h2><p class="sub">Открой модуль, внутри будут мини-уровни на несколько минут каждый.</p><nav class="jump" id="jump" aria-label="Группы модулей"></nav><div id="mods"></div></div></section>
+  <section id="train" class="sec"><div class="w"><h2>Тренировка</h2><p class="sub">Когда часть модулей уже пройдена.</p><div class="trs">
+    <div class="tr"><div><h3>Мои ошибки</h3><p>Повтор только тех терминов, где был неверный ответ.</p></div><button id="tr">Ошибок пока нет</button></div>
+    <div class="tr"><div><h3>Пробный экзамен</h3><p>40 вопросов по всем модулям, 40 минут. В конце видно слабые места.</p></div><button id="tx">Начать экзамен</button></div>
+    <div class="tr"><div><h3>Найти термин</h3><p>Поиск по всем карточкам, на русском и английском.</p></div><button id="tf">Открыть поиск</button></div>
+    <div class="tr"><div><h3>Мемы между карточками</h3><p>Короткие перерывы по теме модуля. Если отвлекают, их можно убрать.</p></div><button id="mm" aria-pressed="true">Мемы: вкл</button></div>
+  </div></div></section>
+  <section id="rate" class="sec"><div class="w"><h2>Рейтинг</h2><p class="sub">Уровень на 100% даёт 100 баллов. Считается лучший результат.</p><div class="bx" id="t5"><p>Загружаю...</p></div><button id="tb" class="btn pri">Участвовать</button></div></section>
+  <section id="faq" class="sec"><div class="w"><h2>Частые вопросы</h2><p class="sub"></p>
+    <details><summary>Где хранится мой прогресс?</summary><div><p>В браузере на этом устройстве. Если очистить данные сайта или открыть его в режиме инкогнито, прогресса там не будет.</p></div></details>
+    <details class="nt"><summary>Как продолжить на другом устройстве?</summary><div><p>Открой «Рейтинг», нажми «Участвовать», затем «Скопировать код переноса». На другом устройстве вставь этот код в том же окне.</p></div></details>
+    <details><summary>Что будет, если ошибиться?</summary><div><p>Игра объяснит разницу между терминами и ещё раз спросит через пару карточек. Ошибка попадёт в раздел «Мои ошибки».</p></div></details>
+    <details><summary>Можно вернуться к прошлой карточке?</summary><div><p>Да, кнопкой «Назад» вверху. На баллы это не влияет.</p></div></details>
+    <details><summary>Хватит ли этого для экзамена?</summary><div><p>Игра помогает запомнить термины. После модуля стоит решить вопросы практики, ссылка есть на странице каждого модуля.</p></div></details>
+  </div></section>
 </main>
+<main id="modp" hidden></main>
+<footer id="ft"><div class="w"><div class="g"><div><a class="lg" href="#/" data-s="top"><svg viewBox="0 0 64 64" stroke="#231942" stroke-width="3" aria-hidden="true"><circle cx="14" cy="16" r="9" fill="#8b95aa"/><circle cx="50" cy="16" r="9" fill="#8b95aa"/><ellipse cx="32" cy="35" rx="28" ry="23" fill="#8b95aa"/><g stroke="none"><ellipse cx="32" cy="26" rx="13" ry="11" fill="#e9edf5"/><ellipse cx="19" cy="35" rx="13" ry="9" fill="#231942"/><ellipse cx="45" cy="35" rx="13" ry="9" fill="#231942"/><ellipse cx="32" cy="46" rx="11" ry="8" fill="#e9edf5"/><circle cx="21" cy="35" r="4.5" fill="#fff"/><circle cx="43" cy="35" r="4.5" fill="#fff"/><ellipse cx="32" cy="42" rx="4" ry="3" fill="#231942"/></g></svg>Енот взламывает офис</a><p>Игра для подготовки к экзамену Cyber Security Fundamentals: 27 модулей в картинках.</p></div>
+<div><h3>Разделы</h3><ul><li><a href="#/" data-s="modules">Модули</a></li><li><a href="#/" data-s="train">Тренировка</a></li><li class="nt"><a href="#/" data-s="rate">Рейтинг</a></li><li><a href="#/" data-s="how">Как пользоваться</a></li><li><a href="#/" data-s="faq">Вопросы</a></li></ul></div>
+<div><h3>Ссылки</h3><ul><li><a href="https://csf.seruen.kz" target="_blank" rel="noopener">Практика и конспекты курса</a></li><li><a href="https://github.com/Aminasssssss/enot-cyber" target="_blank" rel="noopener">Код на GitHub</a></li></ul></div></div>
+<p class="lo">Студенческий проект по курсу Cybersecurity Essentials 3.0. Не связан с Cisco.</p></div></footer>
+</div>
 <style>
 #play{height:100%;display:flex;flex-direction:column}
 #top{display:flex;align-items:center;gap:12px;padding:10px 16px}
@@ -149,7 +224,7 @@ h1{font-weight:900;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0 0 8p
 #op .ok{background:#2f9e5b;color:#fff}#op .no{background:#d93a3a;color:#fff}#op .dim{opacity:.4}
 </style>
 <main id="play" hidden>
-  <div id="top"><button id="ex">Карта</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><span id="cb" hidden></span><span id="cnt"></span></div>
+  <div id="top"><button id="ex">Выйти</button><button id="bk0" hidden>Назад</button><div id="bar"><i></i></div><span id="cb" hidden></span><span id="cnt"></span></div>
   <div id="sc"></div>
   <div id="rx" aria-hidden="true"></div>
   <div id="pan" aria-live="polite"></div>
@@ -2840,8 +2915,8 @@ function finx(){const x=st.mode=='x',n=x?st.q.length:st.all,pc=n?Math.round(st.o
  if(x){drop('x');for(const b of bad)err[b.join('.')]=1;put('enotE',err)}mark();
  const by={};bad.forEach(b=>by[b[0]]=(by[b[0]]||0)+1);const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4),rest=eits().length;
  paint({b:'#FFC93C',f:'#F2A900'});$('cnt').style.color=K;$('cnt').textContent='';calm();$('sc').innerHTML=wrap(rac(200,205,1.5,'bob','up')+(pc>=65?crown(200,42,1.6,'pop'):T(330,80,pc+'%',44,N,'pulse')));if(pc>=65)boom(46);
- $('pan').innerHTML=`<h2>${x?'Экзамен: '+st.ok+' из '+n:'Ошибки разобраны'}</h2><p>${x?(top.length?'Больше всего ошибок: '+top.map(([m,c])=>`Module ${+m+1} (${c})`).join(', ')+'. Они уже в разделе «Мои ошибки».':'Без единой ошибки.'):`Верно ${pc}%. ${rest?'Осталось разобрать: '+rest+'.':'Список ошибок пуст.'}`}</p>${bad.length||(!x&&rest)?'<button id="rv">Разобрать ошибки</button>':''}<button id="nx">На карту</button>`;
- $('nx').onclick=home;if($('rv'))$('rv').onclick=()=>review(x?bad:0)}
+ $('pan').innerHTML=`<h2>${x?'Экзамен: '+st.ok+' из '+n:'Ошибки разобраны'}</h2><p>${x?(top.length?'Больше всего ошибок: '+top.map(([m,c])=>`Module ${+m+1} (${c})`).join(', ')+'. Они уже в разделе «Мои ошибки».':'Без единой ошибки.'):`Верно ${pc}%. ${rest?'Осталось разобрать: '+rest+'.':'Список ошибок пуст.'}`}</p>${bad.length||(!x&&rest)?'<button id="rv">Разобрать ошибки</button>':''}<button id="nx">На главную</button>`;
+ $('nx').onclick=leave;if($('rv'))$('rv').onclick=()=>review(x?bad:0)}
 /* окна */
 const dlg=(t,b)=>{const d=$('dg');d.innerHTML=`<div class="hd"><h2 id="dgt">${t}</h2><button id="dgx">Закрыть</button></div><div id="dgb">${b}</div>`;$('dgx').onclick=()=>d.close();if(!d.open)d.showModal()};
 function find(){dlg('Найти термин','<input id="fi" aria-label="Термин или слово из определения" placeholder="Например, honeypot" autocomplete="off"><div id="fr" style="margin-top:12px"></div>');
@@ -2860,27 +2935,53 @@ const uid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100
 const ERR={nick_taken:'Этот ник уже занят, придумай другой.',bad_nick:'Ник: от 2 до 20 символов, буквы, цифры, пробел, точка, дефис.',bad_code:'Код не подошёл. Проверь, что он скопирован целиком.',slow_down:'Слишком часто. Подожди пару секунд.'};
 const say2=e=>ERR[e.message]||'Не получилось связаться с рейтингом. Проверь интернет и попробуй ещё раз.';
 function join(){dlg('Рейтинг',`<p>Придумай ник, и твои баллы появятся в таблице. Ник видят все, поэтому полное имя лучше не писать.</p><label for="ni">Ник</label><input id="ni" maxlength="20" autocomplete="off"><p class="er" id="ne" role="alert"></p><div class="row"><button class="pri" id="nj">Участвовать</button><button id="nv">Только посмотреть</button></div><label for="nc">Уже играешь на другом устройстве? Вставь код переноса</label><input id="nc" autocomplete="off"><div class="row"><button id="nl">Перенести прогресс</button></div>`);
- $('nj').onclick=async()=>{const w={code:uid(),nick:$('ni').value.trim()};$('nj').disabled=true;try{await rpc('enot_save',{p_code:w.code,p_nick:w.nick,p_progress:allp()});who=w;put('enotU',w);board(0)}catch(e){$('ne').textContent=say2(e);$('nj').disabled=false}};
+ $('nj').onclick=async()=>{const w={code:uid(),nick:$('ni').value.trim()};$('nj').disabled=true;try{await rpc('enot_save',{p_code:w.code,p_nick:w.nick,p_progress:allp()});who=w;put('enotU',w);t5=0;redraw();board(0)}catch(e){$('ne').textContent=say2(e);$('nj').disabled=false}};
  $('nv').onclick=()=>board(0);
- $('nl').onclick=async()=>{const code=$('nc').value.trim();try{const j=await rpc('enot_load',{p_code:code});merge(j.progress);who={code,nick:j.nick};put('enotU',who);await sync();home();board(0)}catch(e){$('ne').textContent=say2(e)}}}
+ $('nl').onclick=async()=>{const code=$('nc').value.trim();try{const j=await rpc('enot_load',{p_code:code});merge(j.progress);who={code,nick:j.nick};put('enotU',who);await sync();t5=0;redraw();board(0)}catch(e){$('ne').textContent=say2(e)}}}
 async function board(d){dlg('Рейтинг',`<div class="row"><button data-d="0" aria-pressed="${!d}">За всё время</button><button data-d="7" aria-pressed="${!!d}">За 7 дней</button></div><div id="bl"><p>Загружаю...</p></div>`);
  $('dgb').firstElementChild.onclick=e=>{const b=e.target.closest('button');if(b)board(+b.dataset.d)};
  try{const j=await rpc('enot_top',{p_code:who?who.code:'',p_days:d});if(!$('bl'))return;
   $('bl').innerHTML=(j.top.length?'<ol>'+j.top.map((x,i)=>`<li class="${x.me?'me':''}"><b>${i+1}</b><span>${esc(x.nick)}</span><i>${x.points}</i></li>`).join('')+'</ol>':'<p>Пока никого. Можно стать первым.</p>')+(j.rank?`<p><b>Твоё место: ${j.rank} из ${j.total}</b></p>`:'')+'<p>Баллы: лучший процент за каждый уровень. Уровень на 100% даёт 100 баллов.</p>'+(who?'<div class="row"><button id="kc">Скопировать код переноса</button><button id="kd">Удалить меня из рейтинга</button></div><p id="kt" role="status">Код нужен, чтобы продолжить на другом устройстве. Никому его не показывай.</p>':'<div class="row"><button class="pri" id="kj">Участвовать</button></div>');
   if($('kj'))$('kj').onclick=join;
   if($('kc'))$('kc').onclick=async()=>{try{await navigator.clipboard.writeText(who.code);$('kt').textContent='Код скопирован.'}catch(e){$('kt').textContent='Твой код: '+who.code}};
-  if($('kd'))$('kd').onclick=async()=>{if($('kd').dataset.s!=1){$('kd').dataset.s=1;$('kd').textContent='Точно удалить? Нажми ещё раз';return}try{await rpc('enot_leave',{p_code:who.code});who=null;put('enotU',null);join()}catch(e){$('kt').textContent=say2(e)}};
+  if($('kd'))$('kd').onclick=async()=>{if($('kd').dataset.s!=1){$('kd').dataset.s=1;$('kd').textContent='Точно удалить? Нажми ещё раз';return}try{await rpc('enot_leave',{p_code:who.code});who=null;put('enotU',null);t5=0;redraw();join()}catch(e){$('kt').textContent=say2(e)}};
  }catch(e){if($('bl'))$('bl').innerHTML=`<p class="er">${say2(e)}</p>`}}
 const paint=l=>{const r=document.documentElement.style;r.setProperty('--bg',l.b);r.setProperty('--fl',l.f);r.setProperty('--ei',l.d?'#fff':K)};
-function home(){st=null;calm();const ne=eits().length,[ta,tb]=M.reduce((a,_,m)=>{const x=mpc(m);return [a[0]+x[0],a[1]+x[1]]},[0,0]),sd=streak();
- $('ov').innerHTML=`<div class="ln"><span>Пройдено ${pcl(ta,tb)}% курса</span><span>Баллы: ${pts()}</span>${sd?`<span>Серия: ${plur(sd,'день','дня','дней')}</span>`:''}</div><div class="pb"><i style="width:${ta/tb*100}%"></i></div>`;
- $('tr').textContent='Мои ошибки'+(ne?': '+ne:'');$('tr').disabled=!ne;$('tr').style.opacity=ne?1:.5;$('tx').textContent=sess.x&&sess.x.end>Date.now()?'Продолжить экзамен':'Пробный экзамен';$('tb').hidden=!NET;$('pr').hidden=!PQ[cur];$('pr').href='https://csf.seruen.kz/#/practice/module/'+(cur+1);
- $('mm').textContent='Мемы: '+(fun?'вкл':'выкл');$('mm').setAttribute('aria-pressed',!!fun);paint({b:'#FFC93C',f:'#F2A900'});$('play').hidden=true;$('home').hidden=false;
+/* ---------- сайт: главная, страница модуля ---------- */
+const ABT=['Кто и как атакует: угрозы, обман людей, malware, атаки на сеть, wifi и сайты.','Как устроена защита сети и почему опасны свои же сотрудники.','Слабые места IP, ICMP, TCP и UDP.','Атаки на ARP, DNS, DHCP, web и почту.','Как работает wifi и чем его защищают.','Коммутаторы, роутеры, firewall, IDS, IPS и другие устройства.','Процессы, реестр, пользователи, службы и защита Windows.','Терминал, права на файлы, процессы и логи Linux.','Antimalware, защита хоста, patches и шифрование.','CIA, три состояния данных и меры защиты.','Defense in depth, политики и правила компании.','Физическая защита, hardening, backup и устройства.','Кто ты, что тебе можно и что ты делал: AAA и модели доступа.','Списки правил, которые пропускают или отбрасывают packets.','Виды firewalls и где их ставят в сети.','Firewall, который делит сеть на zones.','Облако, виртуализация и кто за что отвечает.','Hash, шифрование, подписи, сертификаты и PKI.','Как обычные протоколы мешают следить за сетью.','Какие данные собирают: логи, NetFlow, syslog, SIEM.','Security Onion, правила Snort, верные и ложные тревоги.','Роли, политики, этика, законы и ISO 27000.','Сканеры, команды, инструменты и pen test.','Откуда узнают о новых угрозах: Talos, STIX, TAXII.','Норма сети, CVSS, риски и обновления.','Как считают риск и какие бывают controls.','Улики, Kill Chain, Diamond Model и ответ на инцидент.'];
+const GRP=[['Угрозы и атаки',0,4],['Сеть и wifi',4,6],['Компьютеры',6,9],['Принципы защиты',9,13],['Firewalls, облако, шифрование',13,18],['Мониторинг',18,21],['Управление и расследование',21,27]];
+const COV={2:[4,7],4:[0,0],7:[0,0],10:[4,0],13:[0,4],14:[0,0],15:[3,6],17:[0,0],19:[0,0],22:[7,0]};
+const covc=(m,i)=>{const l=M[m].L[i];return `<div class="cv" aria-hidden="true" style="background:${l.b};--fl:${l.f}">${wrap(l.c[0][3]())}</div>`};
+const mcov=m=>{const x=COV[m]||[1,0],l=M[m].L[x[0]];return `<div class="cv" aria-hidden="true" style="background:${l.b};--fl:${l.f}">${wrap(l.c[x[1]][3]())}</div>`};
+const dn=m=>m==cur?done:got(M[m].k,{});
+const plan=()=>{const h=L.map((_,i)=>[i,held(i)]).filter(x=>x[1]).sort((a,b)=>b[1].at-a[1].at)[0];if(h)return [h[0],'Продолжить: '+L[h[0]].n];const n=L.findIndex((l,i)=>!(i in done));return n<0?[0,'Пройти ещё раз']:[n,(Object.keys(done).length?'Дальше: ':'Начать: ')+L[n].n]};
+let hy=0,t5=0;
+const top5=async()=>{if(!NET||Date.now()-t5<3e4)return;t5=Date.now();try{const j=await rpc('enot_top',{p_code:who?who.code:'',p_days:0});$('t5').innerHTML=j.top.length?'<ol>'+j.top.slice(0,5).map((x,i)=>`<li class="${x.me?'me':''}"><b>${i+1}</b><span>${esc(x.nick)}</span><i>${x.points}</i></li>`).join('')+'</ol>'+(j.rank>5?`<p>Твоё место: ${j.rank} из ${j.total}</p>`:''):'<p>Пока никого. Можно стать первым.</p>'}catch(e){t5=0;$('t5').innerHTML='<p>Рейтинг сейчас не загрузился. Попробуй позже.</p>'}};
+function drawHome(){const ne=eits().length,[ta,tb]=M.reduce((a,_,m)=>{const x=mpc(m);return [a[0]+x[0],a[1]+x[1]]},[0,0]),sd=streak(),any1=ta||Object.keys(sess).length;
  $('poster').innerHTML=wrap(B(228,42,120,160,'#fff3d1',4)+[0,1,2].map(r=>[0,1].map(c=>B(246+c*48,58+r*36,34,24,(r+c)%2?'#4db8ff':'#ffef9e',3)).join('')).join('')+door(288,202,.42)+rac(120,202,1.55,'','up')+key(182,62,1.1,'swing')+env(45,60,.8,'bob')+bug(372,70,.6,'bob')+(q=>say(390-(q.length*8.6+18)/2,24,q,q.length*8.6+18,'pop',15))(any(['я просто посмотреть','пароль подошёл с первого раза','это не я','а у вас открыто','я из IT-отдела'])));
- $('mods').innerHTML=M.map((m,i)=>`<button data-m="${i}" id="m${i}" aria-pressed="${i==cur}"><b><i>Module </i>${i+1}</b><span>${m.s}</span><em>${pcl(...mpc(i))}%</em><u style="width:${mpc(i)[0]/mpc(i)[1]*100}%"></u></button>`).join('')+`<p id="mt">${M[cur].t}: ${M[cur].s}</p>`;
- $('lv').innerHTML=L.map((l,i)=>`<button data-i="${i}" style="background:${l.b};color:${l.d?'#fff':K}"><b>${l.n}</b><span>${held(i)?`<span class="st">Остановка: ${held(i).p+1} из ${held(i).q.length}</span>`:i in done?`Пройден, верно ${done[i]}%`:plur(l.c.length,'термин','термина','терминов')}</span></button>`).join('');
- const hs=L.map((_,i)=>[i,held(i)]).filter(x=>x[1]).sort((a,b)=>b[1].at-a[1].at)[0];if(hs){$('go').textContent='Продолжить: '+L[hs[0]].n;$('go').dataset.i=hs[0];return}
- const n=L.findIndex((l,i)=>!(i in done));$('go').textContent=n<0?'Пройти сначала':Object.keys(done).length?'Дальше: '+L[n].n:'Начать';$('go').dataset.i=n<0?0:n}
+ $('ov').innerHTML=any1?`<div class="ln"><span>Пройдено ${pcl(ta,tb)}% курса</span><span>Баллы: ${pts()}</span>${sd?`<span>Серия: ${plur(sd,'день','дня','дней')}</span>`:''}</div><div class="pb"><i style="width:${ta/tb*100}%"></i></div>`:`<div class="ln"><span>27 модулей</span><span>${plur(M.reduce((a,m)=>a+m.L.length,0),'мини-уровень','мини-уровня','мини-уровней')}</span><span>${plur(tb,'термин','термина','терминов')}</span></div>`;
+ $('go').textContent=any1?plan()[1].replace(/^[^:]+/,'Продолжить'):'Начать с Module 1';
+ $('st3').innerHTML=[['Выбери модуль','Начни с первого или с того, который нужен сейчас.',laps()],['Смотри и угадывай','Сначала термин с картинкой, потом вопросы. При ошибке термин вернётся ещё раз.',rac(130,205,1.5,'bob','up')+T(280,140,'?',110,'#fff')],['Закрепи','Разбери свои ошибки и пройди пробный экзамен.',file(130,115,2)+OK(130,120,1.2)+crown(280,115,1.9,'bob')]].map((x,i)=>`<li><div class="cv" aria-hidden="true" style="background:${['#5CC8FF','#FF8FB1','#7ED6A0'][i]};--fl:${['#2BA4E6','#F06A93','#46B577'][i]}">${wrap(x[2])}</div><h3>${i+1}. ${x[0]}</h3><p>${x[1]}</p></li>`).join('');
+ $('jump').innerHTML=GRP.map((g,i)=>`<a href="#/" data-s="g${i}">${g[0]}</a>`).join('');
+ $('mods').innerHTML=GRP.map((g,gi)=>`<h3 class="gr" id="g${gi}">${g[0]}</h3><div class="gd">${M.slice(g[1],g[2]).map((m,j)=>{const i=g[1]+j,[a,b]=mpc(i);return `<a class="mc" id="m${i}" data-m="${i}" href="#/module/${i+1}">${mcov(i)}<div class="tx"><small>Module ${i+1}</small><b>${m.s}</b><span>${ABT[i]}</span><div class="ft">${a?`<div class="pb"><i style="width:${a/b*100}%"></i></div>${pcl(a,b)}%`:plur(m.L.length,'уровень','уровня','уровней')+', '+plur(b,'термин','термина','терминов')}</div></div></a>`}).join('')}</div>`).join('');
+ $('tr').textContent=ne?'Разобрать: '+ne:'Ошибок пока нет';$('tr').disabled=!ne;$('tx').textContent=sess.x&&sess.x.end>Date.now()?'Продолжить экзамен':'Начать экзамен';
+ $('mm').textContent='Мемы: '+(fun?'вкл':'выкл');$('mm').setAttribute('aria-pressed',!!fun);
+ $('rate').hidden=!NET;for(const e of document.querySelectorAll('.nt'))e.hidden=!NET;$('tb').textContent=who?'Открыть весь рейтинг':'Участвовать';top5()}
+const laps=()=>[[90,'#ffc93c'],[200,'#fff'],[310,'#fff']].map((q,i)=>B(q[0]-42,62,84,118,q[1],10)+T(q[0],130,i+1,44)).join('')+mag(125,165,1,'bob');
+function drawMod(){const m=M[cur],[a,b]=mpc(cur),l0=m.L[(COV[cur]||[1])[0]],p=plan();
+ $('modp').innerHTML=`<section id="mh" style="background:#FFF3D1"><div class="w"><div><p class="bc"><a href="#/" data-s="modules">Все модули</a> / Module ${cur+1}</p><h1>${m.s}</h1><p class="d">${ABT[cur]}</p><div class="pbx"><div class="ln"><span>${a?`Пройдено ${pcl(a,b)}%`:'Ещё не начат'}</span><span>${plur(m.L.length,'уровень','уровня','уровней')}, ${plur(b,'термин','термина','терминов')}</span></div><div class="pb"><i style="width:${a/b*100}%"></i></div></div><div class="cta"><button class="btn pri" id="go2" data-i="${p[0]}">${p[1]}</button></div></div>${mcov(cur)}</div></section>
+ <section class="sec"><div class="w"><h2>Мини-уровни</h2><p class="sub">Лучше идти по порядку, но можно начать с любого.</p><div class="gd" id="lv">${m.L.map((l,i)=>{const h=held(i);return `<button class="mc" data-i="${i}">${covc(cur,i)}<div class="tx"><small>Уровень ${i+1}</small><b>${l.n}</b><div class="ft">${h?`Остановка: ${h.p+1} из ${h.q.length}`:i in done?`<div class="pb"><i style="width:${done[i]}%"></i></div>Верно ${done[i]}%`:plur(l.c.length,'термин','термина','терминов')}</div></div></button>`}).join('')}</div></div></section>
+ <section class="sec" style="background:#fff;border-top:4px solid var(--ink)"><div class="w"><h2>Все термины модуля</h2><p class="sub">Чтобы быстро повторить без игры.</p>${m.L.map((l,i)=>`<details><summary>${l.n}, ${plur(l.c.length,'термин','термина','терминов')}</summary><div><dl class="gl">${l.c.map(c=>`<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl></div></details>`).join('')}
+ ${PQ[cur]?`<h2 style="margin-top:44px">Проверь себя на практике</h2><p class="sub">На сайте курса ${plur(PQ[cur],'вопрос','вопроса','вопросов')} по этому модулю.</p><a class="btn" id="pr" target="_blank" rel="noopener" href="https://csf.seruen.kz/#/practice/module/${cur+1}">Открыть практику</a>`:''}</div></section>
+ <section class="sec" style="padding-top:28px"><div class="w pn">${cur?`<a class="btn" data-m="${cur-1}" href="#/module/${cur}">Назад: Module ${cur}</a>`:'<span></span>'}${cur<M.length-1?`<a class="btn" data-m="${cur+1}" href="#/module/${cur+2}">Дальше: Module ${cur+2}</a>`:''}</div></section>`;
+ $('lv').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};$('go2').onclick=()=>open1(+$('go2').dataset.i)}
+let view='home';
+const redraw=()=>view=='mod'?drawMod():drawHome();
+function draw(v,m){st=null;calm();view=v;if(v=='mod'&&m!=cur){load(m);bag=[]}paint({b:'#FFF3D1',f:'#F2A900'});$('play').hidden=true;$('site').hidden=false;$('home').hidden=v!='home';$('modp').hidden=v!='mod';redraw();document.title=(v=='mod'?`Module ${cur+1}: ${M[cur].s} | `:'')+'Енот взламывает офис'}
+const urlv=()=>{const h=/^#\/module\/(\d+)/.exec(location.hash);return h&&M[h[1]-1]?['mod',h[1]-1]:['home',0]};
+const visit=(v,m,rep)=>{if(view=='home'&&!$('site').hidden)hy=scrollY;try{history[rep?'replaceState':'pushState']({v,m},'',v=='mod'?'#/module/'+(m+1):'#/')}catch(e){}draw(v,m);scrollTo(0,0)};
+const sect=id=>{if(view!='home'||$('site').hidden)visit('home',0);if(id=='top')scrollTo({top:0,behavior:'smooth'});else{const e=$(id);scrollTo({top:e.getBoundingClientRect().top+scrollY-(innerWidth>760?66:0),behavior:'smooth'})}};
+const leave=()=>{const x=st&&!st.mode;if(x)visit('mod',cur,1);else{visit('home',0,1);sect('train')}};
 function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
  c.forEach((_,k)=>{q.push({k,t:'c'});part.push(k);if(part.length==5||k==c.length-1){mix(part).slice(0,3).forEach(k=>q.push({k,t:'p'}));part=[];if(fun&&k<c.length-1&&(g=!g))q.push({t:'m'})}});
  if(fun&&!q.some(x=>x.t=='m'))q.push({t:'m'});
@@ -2888,8 +2989,8 @@ function begin(i){const c=L[i].c,q=[];let part=[],g=0;calm();
  mix(c.map((_,k)=>k)).slice(0,6).forEach(k=>q.push({k,t:'e'}));
  st={i,q,p:0,ok:0,all:0};show()}
 const open1=i=>held(i)?resume(held(i)):begin(i);
-function show(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.g))history.pushState({g:1},'')}catch(e){}
- if(st.p>=st.q.length&&st.mode){$('home').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('home').hidden=true;$('play').hidden=false;
+function show(){$('bk0').hidden=st.mode=='x'||!st.p||st.p>=st.q.length;try{if(!(history.state&&history.state.v=='play'))history.pushState({v:'play',m:cur},'')}catch(e){}
+ if(st.p>=st.q.length&&st.mode){$('site').hidden=true;$('play').hidden=false;return finx()}const l=st.q[st.p]?lev(st.q[st.p]):L[st.i];paint(l);if(st.p<st.q.length)keep();$('site').hidden=true;$('play').hidden=false;
  $('bar').firstElementChild.style.width=st.p/st.q.length*100+'%';$('cnt').textContent=Math.min(st.p+1,st.q.length)+'/'+st.q.length;$('cnt').style.color=l.d?'#fff':K;if(st.mode=='x')$('cnt').textContent+=' · '+left();
  if(st.p>=st.q.length)return fin(l);
  const {k,t,o,m}=st.q[st.p],c=l.c[k];
@@ -2913,18 +3014,17 @@ function prev(){if(!st||st.mode=='x'||!st.p||st.p>=st.q.length)return;st.p--;$('
 function next(){st.p++;if(st.q[st.p]&&st.q[st.p].t!='p'&&st.q[st.p].t!='e')$('rx').innerHTML='';show()}
 function fin(l){const pc=Math.round(st.ok/st.all*100);done[st.i]=Math.max(done[st.i]||0,pc);save();drop(sk());mark();sync();const last=st.i==L.length-1,win=last&&cur==1;
  $('cnt').textContent='';if(pc>=65)boom(46);$('sc').innerHTML=wrap(win?rac(200,205,1.4,'bob','up')+hat(200,62,1.15,'bob','#fff')+shield(315,125,1.3,'pulse')+shield(85,125,1.3,'pulse','#2f9e5b'):last&&!cur?rac(200,205,1.4,'','down')+[0,1,2,3,4,5].map(i=>D(`M${125+i*30} 40V210`,undefined,7)).join('')+D('M110 40H290M110 210H290',undefined,9):rac(200,205,1.5,'bob','up')+crown(200,42,1.6,'pop')+coin(90,90,1.2,'bob')+coin(315,90,1.2,'bob'));
- $('pan').innerHTML=`<h2>${win?'Енот теперь white hat':last?(cur?M[cur].t+' пройден':'Енот пойман'):'Уровень пройден'}</h2><p>Верных ответов: ${pc}%. ${pc>=100?'Ноль инцидентов. SOC может идти домой.':pc>=85?'Почти Tier 3.':pc>=65?'Tier 1, но с амбициями.':'Сеть пока взломана, зато теперь ясно где. Пройди ещё раз.'}</p><button id="nx">${last?'На карту':'Дальше: '+L[st.i+1].n}</button>`;const i=st.i;$('nx').onclick=()=>last?home():begin(i+1)}
-$('mods').onclick=e=>{const b=e.target.closest('button');if(b){load(+b.dataset.m);home();$('m'+cur).focus();bag=[]}};
-$('lv').onclick=e=>{const b=e.target.closest('button');if(b)open1(+b.dataset.i)};
-$('go').onclick=()=>open1(+$('go').dataset.i);
-$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=home;$('bk0').onclick=prev;addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st)home()});
-$('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}home();$('mm').focus()};
+ $('pan').innerHTML=`<h2>${win?'Енот теперь white hat':last?(cur?M[cur].t+' пройден':'Енот пойман'):'Уровень пройден'}</h2><p>Верных ответов: ${pc}%. ${pc>=100?'Ноль инцидентов. SOC может идти домой.':pc>=85?'Почти Tier 3.':pc>=65?'Tier 1, но с амбициями.':'Сеть пока взломана, зато теперь ясно где. Пройди ещё раз.'}</p><button id="nx">${last?'К модулю':'Дальше: '+L[st.i+1].n}</button>`;const i=st.i;$('nx').onclick=()=>last?leave():begin(i+1)}
+$('site').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;if(a.dataset.s){e.preventDefault();sect(a.dataset.s)}else if(a.dataset.m){e.preventDefault();visit('mod',+a.dataset.m)}});
+$('go').onclick=()=>{const p=plan(),go=!/Module 1$/.test($('go').textContent);visit('mod',cur);if(go)open1(p[0])};
+$('tr').onclick=()=>review();$('tx').onclick=()=>sess.x&&sess.x.end>Date.now()?resume(sess.x):exam();$('tf').onclick=find;$('tb').onclick=()=>who?board(0):join();$('dg').onclick=e=>{if(e.target==$('dg'))$('dg').close()};$('ex').onclick=leave;$('bk0').onclick=prev;try{history.scrollRestoration='manual'}catch(e){}addEventListener('popstate',()=>{if($('dg').open)$('dg').close();if(st&&history.state&&history.state.v=='play')return;const [v,m]=urlv();draw(v,m);scrollTo(0,v=='home'?hy:0)});
+$('mm').onclick=()=>{fun=!fun;try{localStorage.setItem('enotFun',fun?'1':'0')}catch(e){}redraw();$('mm').focus()};
 $('sc').onclick=()=>{const b=$('nx');if(b)b.click()};
 addEventListener('keydown',e=>{if(!st||$('dg').open)return;if(e.key=='ArrowLeft')prev();if(e.key=='ArrowRight'&&$('nx'))$('nx').click();if(/^[1-4]$/.test(e.key)){const b=$('o'+(e.key-1));if(b)b.click()}});
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({st,cur}));
 let first=0;try{first=+localStorage.getItem('enotM')||0}catch(e){}
-const boot=d=>{load(d&&d.cur!=null?d.cur:first);home();if(d&&d.st&&d.st.q){st=d.st;if(st.q[st.p])delete st.q[st.p].a;show()}};
+const boot=d=>{load(d&&d.cur!=null?d.cur:first);{const [v,m]=urlv();try{history.replaceState({v,m},'')}catch(e){}draw(v,m)}if(d&&d.st&&d.st.q){st=d.st;if(st.q[st.p])delete st.q[st.p].a;show()}};
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
 if(NET)sync();
 window.__L=L27;window.__w=wrap;window.__M=[...MEM,...GEN];
