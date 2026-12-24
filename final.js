@@ -4733,5 +4733,77 @@ window.ENOTF=[
   "explanation": "Exploitation is the moment when the vulnerability is triggered on the target.",
   "image": null,
   "set": 4
+ },
+ {
+  "id": "f126",
+  "module": 16,
+  "type": "single",
+  "question": "How can a ZPF router block websites in categories such as gambling without third-party software?",
+  "options": [
+   "By using URL filtering in the ZPF application inspection policies.",
+   "By editing the DNS responses by hand.",
+   "By slowing down all web traffic.",
+   "By disabling HTTP on the internet link."
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "URL filtering can block sites by category inside an inspection policy.",
+  "image": null,
+  "set": 1
+ },
+ {
+  "id": "f135",
+  "module": 20,
+  "type": "single",
+  "question": "A regulator requires an organization to keep raw packet captures for five years. How can this amount of data be stored and searched?",
+  "options": [
+   "In large storage area networks with indexing appliances.",
+   "On consumer USB disks.",
+   "In the BIOS chips of the servers.",
+   "In the RAM of workstations."
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Full packet captures need very large storage and indexing for fast search.",
+  "image": null,
+  "set": 2
+ },
+ {
+  "id": "f150",
+  "module": 1,
+  "type": "single",
+  "question": "An attacker fills large areas of a browser's dynamic memory with malicious code to make an exploit more reliable. Which technique is this?",
+  "options": [
+   "Heap spraying",
+   "Directory traversal",
+   "Dictionary attack",
+   "Tailgating"
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "Heap spraying places many copies of the payload in dynamic memory.",
+  "image": null,
+  "set": 3
+ },
+ {
+  "id": "f119",
+  "module": 14,
+  "type": "single",
+  "question": "A standard ACL protects SSH access to the vty lines, but legitimate administrators are blocked. What is the most likely mistake?",
+  "options": [
+   "The trusted source subnet or its wildcard mask is wrong.",
+   "Standard ACLs cannot process SSH packets.",
+   "The vty lines allow only encrypted ACLs.",
+   "QoS moved SSH to a low priority queue."
+  ],
+  "correct": [
+   0
+  ],
+  "explanation": "A standard ACL checks only the source, so a wrong wildcard mask excludes valid hosts.",
+  "image": null,
+  "set": 4
  }
 ];
